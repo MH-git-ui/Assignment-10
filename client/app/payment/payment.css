@@ -1,0 +1,18 @@
+.payment-heading { display: flex; align-items: center; gap: 0.9rem; margin: 1rem 0 1.6rem; }
+.payment-heading h1 { margin: 0 0 0.3rem; font: 800 clamp(2rem, 4vw, 3.25rem) / 1.04 var(--display-font); letter-spacing: -0.045em; }
+.payment-heading p { margin: 0; color: var(--muted); }
+.payment-icon { display: grid; flex: none; width: 3.45rem; height: 3.45rem; place-items: center; border-radius: 50%; }
+.payment-paid { background: #e5f5eb; color: #26613d; }
+.payment-pending { background: #fff3d7; color: #795619; }
+.payment-incomplete { background: #ffebeb; color: #982d35; }
+.payment-details dl { display: grid; gap: 0.6rem; margin: 1rem 0 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.payment-details dl div { display: grid; grid-template-columns: minmax(6.25rem, 0.45fr) minmax(0, 1fr); gap: 0.4rem; font-size: 0.87rem; }
+.payment-details dt { color: var(--muted); }
+.payment-details dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.payment-status-value { text-transform: capitalize; }
+.payment-links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
+@media (max-width: 410px) {
+  .payment-heading { align-items: flex-start; }
+  .payment-icon { width: 2.75rem; height: 2.75rem; }
+  .payment-icon svg { width: 24px; height: 24px; }
+}

@@ -5,9 +5,11 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { loginHref } from "../../lib/auth-return";
 import { readCheckout, readCheckoutOrder } from "../../lib/buyer-checkout";
+import { createPriceFormatter } from "../../lib/catalog-price";
 import { RegistrationNotice } from "../profile/registration-notice";
 import { CheckoutItems, EmptyCart, OrderSummary } from "./checkout-summary";
 import { PrepareOrder } from "./cart-controls";
+import { CancelOrder, PayOrder } from "../payment/payment-controls";
 import "./checkout.css";
 
 export const metadata: Metadata = { title: "Checkout" };
@@ -28,6 +30,8 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
       return <section className="checkout-page frame"><h1>Checkout</h1><div className="checkout-panel"><p role="alert">{result.error}</p><a className="checkout-secondary" href={destination}>Try again</a></div></section>;
     }
     const saved = result.data.order;
+    if (saved.paymentStatus === "paid") redirect(`/payment/success?order=${saved.id}`);
+    const total = createPriceFormatter(saved.currency)(saved.totals.totalInMinorUnits);
     return (
       <section className="checkout-page frame" aria-labelledby="checkout-heading">
         <Link className="checkout-back" href="/cart"><ArrowLeft size={17} aria-hidden="true" /> Back to cart</Link>
@@ -39,7 +43,9 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
             <CheckoutItems items={saved.items.map((item) => ({ ...item, unavailableReason: null }))} currency={saved.currency} />
           </section>
           <OrderSummary totals={saved.totals} currency={saved.currency}>
-            <p className="checkout-feedback">Your order reference is ready for payment.</p>
+            {saved.paymentState === "processing" ? <Link className="checkout-primary" href={`/payment/success?order=${saved.id}`}>Check payment status</Link> : <PayOrder id={saved.id} total={total} active={saved.paymentActive} />}
+            {saved.paymentActive && saved.paymentAttemptId && saved.paymentState !== "processing" && <CancelOrder id={saved.id} attemptId={saved.paymentAttemptId} />}
+            <p className="checkout-help">Secure payment is handled by Stripe Checkout.</p>
             <Link className="checkout-secondary" href="/cart">Return to cart</Link>
           </OrderSummary>
         </div>

@@ -26,10 +26,17 @@ export type CheckoutOrder = {
   paymentStatus: string;
   createdAt: string;
   source: "cart" | "buy-now";
+  paymentActive: boolean;
+  paymentAttemptId: string | null;
+  paymentState: string | null;
+  paymentGateway: string | null;
+  transactionId: string | null;
+  paymentVerifiedAt: string | null;
 };
-type Result<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
+type Result<T> = { ok: true; data: T } | { ok: false; status: number; error: string; activeOrderId?: string };
+export type PaymentResult = { orderId: string; paymentStatus: string; paymentState: string | null; url?: string };
 
-async function buyerRequest<T>(path: string, cookieHeader: string | null, options?: { method: "POST" | "DELETE"; origin: string | null; body?: unknown }): Promise<Result<T>> {
+async function buyerRequest<T>(path: string, cookieHeader: string | null, options?: { method: "POST" | "DELETE"; origin: string | null; body?: unknown; timeout?: number }): Promise<Result<T>> {
   const cookie = authCookies(cookieHeader);
   if (!cookie) return { ok: false, status: 401, error: "Sign in required." };
   const headers = new Headers({ cookie });
@@ -39,10 +46,14 @@ async function buyerRequest<T>(path: string, cookieHeader: string | null, option
     const response = await fetch(serverApiUrl(`/api/buyer${path}`), {
       method: options?.method ?? "GET", headers,
       body: options?.body === undefined ? undefined : JSON.stringify(options.body),
-      cache: "no-store", signal: AbortSignal.timeout(8_000),
+      cache: "no-store", signal: AbortSignal.timeout(options?.timeout ?? 8_000),
     });
     const data = await response.json();
-    if (!response.ok) return { ok: false, status: response.status, error: response.status < 500 && typeof data.error === "string" ? data.error : "Checkout is temporarily unavailable." };
+    if (!response.ok) return {
+      ok: false, status: response.status,
+      error: typeof data.error === "string" && (response.status < 500 || data.error === "Payment gateway is not configured.") ? data.error : "Checkout is temporarily unavailable.",
+      activeOrderId: typeof data.activeOrderId === "string" && /^[a-f\d]{24}$/i.test(data.activeOrderId) ? data.activeOrderId : undefined,
+    };
     return { ok: true, data };
   } catch {
     return { ok: false, status: 503, error: "Checkout is temporarily unavailable." };
@@ -71,4 +82,16 @@ export function removeFromCart(cookie: string | null, origin: string | null, id:
 
 export function createCheckoutOrder(cookie: string | null, origin: string | null, quote: string, productId?: string) {
   return buyerRequest<{ order: CheckoutOrder }>("/checkout", cookie, { method: "POST", origin, body: { quote, product: productId } });
+}
+
+export function startPayment(cookie: string | null, origin: string | null, orderId: string) {
+  return buyerRequest<PaymentResult>(`/checkout/orders/${encodeURIComponent(orderId)}/pay`, cookie, { method: "POST", origin, body: {}, timeout: 35_000 });
+}
+
+export function verifyPayment(cookie: string | null, orderId: string, sessionId: string) {
+  return buyerRequest<PaymentResult>(`/checkout/orders/${encodeURIComponent(orderId)}/verify`, cookie, { method: "POST", origin: null, body: { sessionId }, timeout: 25_000 });
+}
+
+export function cancelPayment(cookie: string | null, origin: string | null, orderId: string, attemptId: string) {
+  return buyerRequest<PaymentResult>(`/checkout/orders/${encodeURIComponent(orderId)}/cancel`, cookie, { method: "POST", origin, body: { attemptId }, timeout: 45_000 });
 }
