@@ -11,19 +11,23 @@ import { DashboardUnavailable } from "../../dashboard-message";
 import { dashboardSections } from "../../dashboard-routes";
 import { AdminApplications } from "../../seller-applications/admin-applications";
 import { AddProduct } from "../../add-product/add-product";
+import { ManagedProducts } from "../../product-management/managed-products";
+import { ManagedProductDetails } from "../../product-management/managed-product-detail";
+import { readProductFilters } from "../../../../lib/product-management";
 
 type DashboardProps = {
   params: Promise<{ role: string; section?: string[] }>;
-  searchParams: Promise<{ welcome?: string; status?: string; page?: string }>;
+  searchParams: Promise<{ welcome?: string; status?: string; page?: string; q?: string }>;
 };
 
 export default async function RoleDashboard({ params, searchParams }: DashboardProps) {
-  const [{ role, section }, { welcome, status, page }, requestHeaders] = await Promise.all([params, searchParams, headers()]);
+  const [{ role, section }, { welcome, status, page, q }, requestHeaders] = await Promise.all([params, searchParams, headers()]);
   if (!isRole(role)) notFound();
 
   const path = section?.join("/") || "";
   const sections = dashboardSections[role];
-  const current = sections.find((item) => item.path === path);
+  const productId = role !== "buyer" && section?.length === 2 && section[0] === "products" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
+  const current = sections.find((item) => item.path === (productId ? "products" : path));
   if (!current) notFound();
 
   const session = await getAccount(requestHeaders.get("cookie"), role);
@@ -36,6 +40,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const profile = path === "profile";
   const sellerApplications = role === "admin" && path === "sellers";
   const addProduct = role === "seller" && path === "products/add";
+  const manageProducts = role !== "buyer" && path === "products";
+  const filters = readProductFilters(status, q, page);
 
   return (
     <section className="dashboard" aria-labelledby="dashboard-heading">
@@ -65,7 +71,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
         </div>
         <div className="dashboard-content">
           {welcome === "1" && overview && <RegistrationNotice />}
-          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : current.label}</h1>
+          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : productId ? "Product details" : current.label}</h1>
           {overview && (
             <>
               <section className="dashboard-panel" aria-labelledby="dashboard-account-heading">
@@ -87,7 +93,9 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           )}
           {sellerApplications && <AdminApplications cookie={requestHeaders.get("cookie")} statusParam={status} pageParam={page} />}
           {addProduct && <AddProduct cookie={requestHeaders.get("cookie")} />}
-          {!overview && !profile && !sellerApplications && !addProduct && (
+          {manageProducts && <ManagedProducts role={role} cookie={requestHeaders.get("cookie")} filters={filters} />}
+          {productId && role !== "buyer" && <ManagedProductDetails role={role} cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
+          {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>
               <Link className="dashboard-message-link" href={dashboardHref(role)}>Back to overview</Link>

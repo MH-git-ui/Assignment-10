@@ -23,6 +23,8 @@ Active Buyers can apply at `/become-a-seller` and track the application status. 
 
 Approved Sellers can submit digital products at `/dashboard/seller/products/add`. The form loads active categories and supported upload types from the server. Images use public URLs, while the digital product file is sent through the same-origin server API and stored privately by Express. Successful submissions remain pending until an Admin approves the product.
 
+Admins can search, filter, view, approve, reject, archive, and delete product listings at `/dashboard/admin/products`. Sellers can view their own submissions and rejection reasons at `/dashboard/seller/products`. The Admin and Seller detail views use protected API responses and never receive private storage keys.
+
 ## Artwork
 
 The built-in ImageGen tool created `public/marketplace-hero.webp` from the prompt below.
