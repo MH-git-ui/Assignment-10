@@ -1,5 +1,5 @@
-export function createPriceFormatter() {
-  const currency = process.env.PIXELMART_CURRENCY?.trim().toUpperCase() || "USD";
+export function createPriceFormatter(orderCurrency?: string) {
+  const currency = orderCurrency ?? (process.env.PIXELMART_CURRENCY?.trim().toUpperCase() || "USD");
   const money = new Intl.NumberFormat("en", {
     style: "currency",
     currency: /^[A-Z]{3}$/.test(currency) ? currency : "USD",

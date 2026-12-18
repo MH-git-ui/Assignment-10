@@ -13,7 +13,7 @@ function errorMessage(error: { message?: string; status?: number }) {
   return error.message || "We couldn’t complete your request. Try again.";
 }
 
-export function AuthForm({ mode, googleEnabled, googleError, returnTo }: { mode: "login" | "register"; googleEnabled: boolean; googleError?: boolean; returnTo?: "/become-a-seller" }) {
+export function AuthForm({ mode, googleEnabled, googleError, returnTo }: { mode: "login" | "register"; googleEnabled: boolean; googleError?: boolean; returnTo?: string }) {
   const router = useRouter();
   const registering = mode === "register";
   const [pending, setPending] = useState<"email" | "google" | null>(null);
@@ -46,7 +46,7 @@ export function AuthForm({ mode, googleEnabled, googleError, returnTo }: { mode:
         return;
       }
       const destination = returnTo ?? "/dashboard";
-      router.replace(registering ? `${destination}?welcome=1` : destination);
+      router.replace(registering ? `${destination}${destination.includes("?") ? "&" : "?"}welcome=1` : destination);
     } catch {
       setError("Authentication is temporarily unavailable. Try again in a moment.");
       setPending(null);

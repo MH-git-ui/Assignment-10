@@ -7,6 +7,8 @@ import { createPriceFormatter } from "../../../lib/catalog-price";
 import { categoryLabel, exploreHref, readCatalogQuery } from "../../explore/catalog";
 import type { SearchParams } from "../../explore/catalog";
 import { ProductGallery } from "./product-gallery";
+import { PurchaseActions } from "../../checkout/purchase-actions";
+import { RegistrationNotice } from "../../profile/registration-notice";
 import "./product-details.css";
 
 type ProductPageProps = { params: Promise<{ id: string }>; searchParams: Promise<SearchParams> };
@@ -54,6 +56,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
 
   return (
     <article className="product-detail frame" aria-labelledby="product-heading">
+      {search.welcome === "1" && <RegistrationNotice />}
       <Link className="product-back" href={backHref}><ArrowLeft size={17} aria-hidden="true" /> Back to Explore</Link>
       <div className="product-layout">
         <div className="product-sidebar">
@@ -73,6 +76,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
               {discounted && <del aria-label={`Original price ${formatPrice(product.priceInMinorUnits)}`}>{formatPrice(product.priceInMinorUnits)}</del>}
             </p>
           </header>
+          <PurchaseActions id={product.id} />
           <section className="product-specs" aria-labelledby="file-details-heading">
             <h2 id="file-details-heading">File details</h2>
             <dl>

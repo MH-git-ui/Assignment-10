@@ -83,6 +83,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
               </section>
               {role === "buyer" && <>
                 <Link className="dashboard-browse" href="/explore">Explore digital products <ArrowUpRight size={18} aria-hidden="true" /></Link>
+                <Link className="dashboard-browse" href="/cart">View shopping cart <ArrowUpRight size={18} aria-hidden="true" /></Link>
                 <Link className="dashboard-browse" href="/become-a-seller">Become a seller <ArrowUpRight size={18} aria-hidden="true" /></Link>
               </>}
             </>
