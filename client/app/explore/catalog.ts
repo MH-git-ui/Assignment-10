@@ -1,20 +1,8 @@
 import { SEARCH_QUERY_LIMIT } from "../../components/product-search";
+import { requestProducts } from "../../lib/catalog-api";
+import type { CatalogProduct } from "../../lib/catalog-api";
 
 export type SearchParams = Record<string, string | string[] | undefined>;
-
-export type CatalogProduct = {
-  id: string;
-  name: string;
-  category: string;
-  thumbnailUrl?: string;
-  priceInMinorUnits: number;
-  discountPriceInMinorUnits: number | null;
-  effectivePriceInMinorUnits: number;
-  seller: { id: string; displayName: string };
-  fileType: string;
-  averageRating: number;
-  ratingCount: number;
-};
 
 type CatalogPage = {
   products: CatalogProduct[];
@@ -70,9 +58,7 @@ export async function fetchCatalog(query: CatalogQuery): Promise<
   { status: "ok"; data: CatalogPage } | { status: "invalid" | "unavailable" }
 > {
   try {
-    const url = new URL("/api/products", process.env.PIXELMART_API_URL || "http://127.0.0.1:5000");
-    url.search = catalogSearchParams(query).toString();
-    const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(7_000) });
+    const response = await requestProducts("/api/products", catalogSearchParams(query));
     if (response.status === 400) return { status: "invalid" };
     if (!response.ok) return { status: "unavailable" };
 

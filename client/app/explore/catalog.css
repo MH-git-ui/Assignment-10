@@ -264,6 +264,28 @@
   color: #996215;
 }
 
+.catalog-card-link {
+  display: grid;
+  width: fit-content;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-top: 0.25rem;
+  color: var(--violet);
+  font-size: 0.85rem;
+  font-weight: 680;
+}
+
+.catalog-card-link span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.catalog-card-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+
 .catalog-pagination {
   display: flex;
   flex-wrap: wrap;

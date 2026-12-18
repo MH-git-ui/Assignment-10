@@ -1,6 +1,6 @@
 # PixelMart client
 
-PixelMart is a marketplace for digital products from independent creators. Explore Products lists approved products from the server catalog. Search, filters, sorting, and pagination are stored in the URL so results can be shared and reloaded.
+PixelMart is a marketplace for digital products from independent creators. Explore Products lists approved products from the server catalog. Search, filters, sorting, and pagination are stored in the URL so results can be shared and reloaded. Each listing links to its public detail page, with previews, pricing, ratings, and file information.
 
 ## Run locally
 

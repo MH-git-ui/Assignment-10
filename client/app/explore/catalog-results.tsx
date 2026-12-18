@@ -1,8 +1,11 @@
 import { ChevronLeft, ChevronRight, PackageOpen, Star } from "lucide-react";
 import Link from "next/link";
+import type { CatalogProduct } from "../../lib/catalog-api";
+import { createPriceFormatter } from "../../lib/catalog-price";
 import { categoryLabel, exploreHref, fetchCatalog } from "./catalog";
-import type { CatalogProduct, CatalogQuery } from "./catalog";
+import type { CatalogQuery } from "./catalog";
 import { CatalogSort } from "./catalog-sort";
+import { ProductLinkLabel } from "./product-link-label";
 import { ProductThumbnail } from "./product-thumbnail";
 
 function CatalogToolbar({ status, sort }: { status: string; sort?: string }) {
@@ -25,7 +28,11 @@ export function CatalogLoading({ sort }: { sort?: string }) {
   );
 }
 
-function ProductCard({ product, formatPrice }: { product: CatalogProduct; formatPrice: (minorUnits: number) => string }) {
+function ProductCard({ product, formatPrice, query }: {
+  product: CatalogProduct;
+  formatPrice: (minorUnits: number) => string;
+  query: CatalogQuery;
+}) {
   const discounted = product.effectivePriceInMinorUnits < product.priceInMinorUnits;
   return (
     <article className="catalog-card">
@@ -44,6 +51,14 @@ function ProductCard({ product, formatPrice }: { product: CatalogProduct; format
             {product.ratingCount ? <span aria-label={`${product.averageRating.toFixed(1)} out of 5`}>{product.averageRating.toFixed(1)}</span> : <span>No ratings</span>}
           </p>
         </div>
+        <Link
+          className="catalog-card-link"
+          href={{ pathname: `/products/${product.id}`, query }}
+          prefetch={false}
+          aria-label={`View details for ${product.name}`}
+        >
+          <ProductLinkLabel />
+        </Link>
       </div>
     </article>
   );
@@ -93,20 +108,13 @@ export async function CatalogResults({ query }: { query: CatalogQuery }) {
   }
 
   const first = (page - 1) * pageSize + 1;
-  const currency = process.env.PIXELMART_CURRENCY?.trim().toUpperCase() || "USD";
-  const money = new Intl.NumberFormat("en", {
-    style: "currency",
-    currency: /^[A-Z]{3}$/.test(currency) ? currency : "USD",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  const formatPrice = (minorUnits: number) => money.format(minorUnits / 100);
+  const formatPrice = createPriceFormatter();
 
   return (
     <>
       <CatalogToolbar sort={query.sort} status={`Showing ${first}–${first + products.length - 1} of ${total} ${total === 1 ? "product" : "products"}`} />
       <div className="catalog-grid">
-        {products.map((product) => <ProductCard key={product.id} product={product} formatPrice={formatPrice} />)}
+        {products.map((product) => <ProductCard key={product.id} product={product} formatPrice={formatPrice} query={query} />)}
       </div>
       {totalPages > 1 && (
         <nav className="catalog-pagination" aria-label="Product pages">
