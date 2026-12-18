@@ -1,0 +1,260 @@
+.dashboard {
+  display: grid;
+  min-height: calc(100dvh - 4.75rem);
+  grid-template-columns: minmax(13.25rem, 16rem) minmax(0, 1fr);
+}
+
+.dashboard-sidebar {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.3rem;
+  padding: 1.4rem 1rem;
+  border-right: 1px solid var(--line);
+  background: #f1edf7;
+}
+
+.dashboard-sidebar-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.4rem;
+  color: var(--violet);
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-nav {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.dashboard-nav a {
+  display: flex;
+  min-height: 2.7rem;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 590;
+}
+
+.dashboard-nav a:hover {
+  background: #e8dff5;
+  color: var(--violet);
+}
+
+.dashboard-nav a[aria-current="page"] {
+  border-color: #e2d7f7;
+  background: white;
+  color: var(--violet);
+  font-weight: 680;
+}
+
+.dashboard-sidebar-account {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: auto;
+  padding: 1rem 0.35rem 0;
+  border-top: 1px solid #e0d9ea;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-sidebar-account > div:last-child {
+  min-width: 0;
+  display: grid;
+  font-size: 0.85rem;
+}
+
+.dashboard-sidebar-account span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.dashboard .account-avatar {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #e6ddf4;
+  color: var(--violet);
+}
+
+.dashboard .account-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dashboard-main {
+  min-width: 0;
+}
+
+.dashboard-topbar {
+  display: flex;
+  min-height: 3.9rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem clamp(1rem, 3.3vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  background: white;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dashboard-topbar > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dashboard-topbar a, .dashboard-topbar button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  padding: 0.4rem 0.65rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--violet);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.dashboard-topbar a:hover, .dashboard-topbar button:hover {
+  background: #eee8f6;
+}
+
+.dashboard-content {
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1.3rem, 3.5vw, 3rem);
+}
+
+.dashboard-content h1, .dashboard-message h1 {
+  margin: 0 0 0.35rem;
+  font: 800 clamp(2.25rem, 4vw, 3.9rem) / 1.02 var(--display-font);
+  letter-spacing: -0.052em;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-panel {
+  width: min(100%, 43rem);
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: white;
+}
+
+.dashboard-panel h2 {
+  margin: 0 0 1rem;
+  font: 760 1.45rem / 1.12 var(--display-font);
+  letter-spacing: -0.026em;
+}
+
+.dashboard-panel dl {
+  margin: 0 0 0.8rem;
+}
+
+.dashboard-panel dl div {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding-block: 0.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.dashboard-panel dt {
+  color: var(--muted);
+}
+
+.dashboard-panel dd {
+  margin: 0;
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-panel .account-avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-message-link, .dashboard-browse {
+  display: inline-flex;
+  min-height: 2.75rem;
+  width: fit-content;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--violet);
+  font-weight: 680;
+  cursor: pointer;
+}
+
+.dashboard-browse:hover, .dashboard-message-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.dashboard-pending p, .dashboard-message p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.dashboard-message {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  padding-block: clamp(3rem, 9vw, 7rem);
+  text-align: center;
+}
+
+.dashboard-message > svg {
+  color: var(--violet);
+}
+
+@media (max-width: 730px) {
+  .dashboard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .dashboard-sidebar {
+    gap: 0.6rem;
+    padding: 0.8rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .dashboard-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+  }
+
+  .dashboard-nav a {
+    min-height: 2.4rem;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .dashboard-sidebar-account {
+    display: none;
+  }
+
+  .dashboard-topbar {
+    padding-block: 0.35rem;
+  }
+}

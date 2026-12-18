@@ -203,7 +203,7 @@
   background: white;
 }
 
-.auth-avatar {
+.auth-account .account-avatar {
   display: grid;
   width: 5rem;
   height: 5rem;
@@ -215,7 +215,7 @@
   color: var(--violet);
 }
 
-.auth-avatar img {
+.auth-account .account-avatar img {
   width: 100%;
   height: 100%;
   object-fit: cover;

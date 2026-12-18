@@ -17,6 +17,8 @@ Start the PixelMart server with MongoDB to load products on `/explore`. The clie
 
 The client uses Better Auth for `/login` and `/register`. Browser requests to `/api/auth/*` are forwarded to the configured API origin so session cookies belong to the client website. Set the server's `CLIENT_ORIGIN` to the browser-facing client URL and configure its `BETTER_AUTH_SECRET` as described in the server README. Google sign-in is shown when the server has both Google credentials configured. The protected `/profile` page shows the signed-in user's account.
 
+After login, `/dashboard` redirects to `/dashboard/buyer`, `/dashboard/seller`, or `/dashboard/admin` based on the verified account role. Each role uses a shared dashboard shell with role-specific navigation. Each dashboard page checks its corresponding Express API endpoint before rendering. Guests are sent to login and forbidden or blocked users to `/unauthorized`. Dashboard feature sections are ready for subsequent implementation.
+
 ## Artwork
 
 The built-in ImageGen tool created `public/marketplace-hero.webp` from the prompt below.

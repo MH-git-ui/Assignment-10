@@ -45,7 +45,7 @@ export function AuthForm({ mode, googleEnabled, googleError }: { mode: "login" |
         setPending(null);
         return;
       }
-      router.replace(registering ? "/profile?welcome=1" : "/profile");
+      router.replace(registering ? "/dashboard?welcome=1" : "/dashboard");
     } catch {
       setError("Authentication is temporarily unavailable. Try again in a moment.");
       setPending(null);
@@ -57,7 +57,7 @@ export function AuthForm({ mode, googleEnabled, googleError }: { mode: "login" |
     setPending("google");
     setError("");
     try {
-      const { error: providerError } = await authClient.signIn.social({ provider: "google", callbackURL: "/profile", errorCallbackURL: "/login?google=error" });
+      const { error: providerError } = await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard", errorCallbackURL: "/login?google=error" });
       if (providerError) {
         setError(errorMessage(providerError));
         setPending(null);

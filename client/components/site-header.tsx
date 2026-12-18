@@ -13,6 +13,7 @@ const links = [
 export function SiteHeader() {
   const pathname = usePathname();
   const { data: session } = authClient.useSession();
+  const inDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
 
   return (
     <header className="site-header">
@@ -29,10 +30,10 @@ export function SiteHeader() {
               {label}
             </Link>
           ))}
-          <div className="site-account">
+          {!inDashboard && <div className="site-account">
             {session?.user ? (
               <>
-                <Link href="/profile" aria-current={pathname === "/profile" ? "page" : undefined}>Account</Link>
+                <Link href="/dashboard">Dashboard</Link>
                 <SignOutButton />
               </>
             ) : (
@@ -41,7 +42,7 @@ export function SiteHeader() {
                 <Link className="site-register" href="/register" aria-current={pathname === "/register" ? "page" : undefined}>Register</Link>
               </>
             )}
-          </div>
+          </div>}
         </nav>
       </div>
     </header>
