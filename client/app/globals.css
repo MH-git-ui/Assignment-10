@@ -127,6 +127,57 @@ a, button {
   color: var(--violet);
 }
 
+.site-account {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.site-account button {
+  min-height: 2.75rem;
+  padding: 0.15rem 0.35rem;
+  border: 0;
+  border-radius: 0.3rem;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.site-account button:hover {
+  color: var(--violet);
+}
+
+.site-nav .site-register {
+  padding-inline: 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--violet);
+  color: white;
+}
+
+.site-nav .site-register:hover, .site-nav .site-register[aria-current="page"] {
+  background: var(--violet-hover);
+  color: white;
+}
+
+.sign-out-error {
+  color: #8b2525;
+  font-size: 0.8rem;
+}
+
+.site-account .sign-out-error {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  width: max-content;
+  padding: 0.4rem;
+  border: 1px solid #ebc2c2;
+  border-radius: 0.35rem;
+  background: #fff2f2;
+}
+
 .home-hero {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -262,6 +313,28 @@ a, button {
 
   .hero-art {
     aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header-inner {
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    padding-block: 0.45rem;
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.22rem;
+  }
+
+  .site-account {
+    gap: 0.12rem;
+  }
+
+  .site-nav .site-register {
+    padding-inline: 0.5rem;
   }
 }
 

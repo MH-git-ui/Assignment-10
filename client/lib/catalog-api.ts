@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { serverApiUrl } from "./server-api";
 
 export type CatalogProduct = {
   id: string;
@@ -25,7 +26,7 @@ type ProductDetails = CatalogProduct & {
 };
 
 export function requestProducts(path = "/api/products", search?: URLSearchParams) {
-  const url = new URL(path, process.env.PIXELMART_API_URL || "http://127.0.0.1:5000");
+  const url = serverApiUrl(path);
   if (search) url.search = search.toString();
   return fetch(url, { cache: "no-store", signal: AbortSignal.timeout(7_000) });
 }

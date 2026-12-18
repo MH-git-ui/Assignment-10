@@ -15,6 +15,8 @@ Open `http://localhost:3000`. Run `pnpm build` to compile the production client 
 
 Start the PixelMart server with MongoDB to load products on `/explore`. The client uses `http://127.0.0.1:5000` by default. To change the API origin, copy `.env.example` to `.env.local` and set `PIXELMART_API_URL`. Set `PIXELMART_CURRENCY` to the catalog's three-letter currency code. Prices display in USD by default.
 
+The client uses Better Auth for `/login` and `/register`. Browser requests to `/api/auth/*` are forwarded to the configured API origin so session cookies belong to the client website. Set the server's `CLIENT_ORIGIN` to the browser-facing client URL and configure its `BETTER_AUTH_SECRET` as described in the server README. Google sign-in is shown when the server has both Google credentials configured. The protected `/profile` page shows the signed-in user's account.
+
 ## Artwork
 
 The built-in ImageGen tool created `public/marketplace-hero.webp` from the prompt below.

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { authClient } from "../lib/auth-client";
+import { SignOutButton } from "./sign-out-button";
 
 const links = [
   { href: "/", label: "Home" },
@@ -10,6 +12,7 @@ const links = [
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { data: session } = authClient.useSession();
 
   return (
     <header className="site-header">
@@ -26,6 +29,19 @@ export function SiteHeader() {
               {label}
             </Link>
           ))}
+          <div className="site-account">
+            {session?.user ? (
+              <>
+                <Link href="/profile" aria-current={pathname === "/profile" ? "page" : undefined}>Account</Link>
+                <SignOutButton />
+              </>
+            ) : (
+              <>
+                <Link href="/login" aria-current={pathname === "/login" ? "page" : undefined}>Log in</Link>
+                <Link className="site-register" href="/register" aria-current={pathname === "/register" ? "page" : undefined}>Register</Link>
+              </>
+            )}
+          </div>
         </nav>
       </div>
     </header>
