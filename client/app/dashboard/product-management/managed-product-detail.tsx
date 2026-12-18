@@ -7,6 +7,7 @@ import type { ManagementFilters, ManagementRole } from "../../../lib/product-man
 import { categoryLabel } from "../../explore/catalog";
 import { ProductGallery } from "../../products/[id]/product-gallery";
 import { ProductModerationForm } from "./moderation-form";
+import { SellerProductActions } from "./seller-product-actions";
 import { ManagedStatusBadge } from "./status-badge";
 import "../../products/[id]/product-details.css";
 import "./product-management.css";
@@ -61,6 +62,7 @@ export async function ManagedProductDetails({ role, cookie, filters, id }: { rol
         {product.tags.length > 0 && <ul className="management-tags" aria-label="Product tags">{[...new Set(product.tags)].map((tag) => <li key={tag}>{tag}</li>)}</ul>}
       </section>
       {role === "admin" && <ProductModerationForm id={product.id} status={product.status} revision={product.revision} />}
+      {role === "seller" && <SellerProductActions id={product.id} status={product.status} revision={product.revision} filters={filters} editHref={managementHref(role, filters, product.id, true)} />}
     </div>
   );
 }

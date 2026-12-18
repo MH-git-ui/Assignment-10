@@ -116,6 +116,7 @@
 
 .management-link:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .management-review-link { min-height: 2.5rem; white-space: nowrap; }
+.management-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.85rem; }
 
 .management-primary, .management-secondary, .management-danger {
   display: inline-flex;

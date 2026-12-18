@@ -59,7 +59,7 @@ export async function ManagedProducts({ role, cookie, filters }: { role: Managem
                 {!admin && <><td data-label="Sales">{product.totalSales}</td><td data-label="Rating">{product.ratingCount ? product.averageRating.toFixed(1) : "—"}</td></>}
                 <td data-label="Status"><ManagedStatusBadge status={product.status} />{!admin && product.rejectionReason && <p className="management-reason-inline">{product.rejectionReason}</p>}</td>
                 <td data-label="Submitted"><time dateTime={product.createdAt}>{dateFormat.format(new Date(product.createdAt))}</time></td>
-                <td className="management-action-cell"><Link className="management-link management-review-link" href={managementHref(role, filters, product.id)} aria-label={`View ${product.name}`}>View details <ArrowUpRight size={15} aria-hidden="true" /></Link></td>
+                <td className="management-action-cell"><div className="management-row-actions"><Link className="management-link management-review-link" href={managementHref(role, filters, product.id)} aria-label={`View ${product.name}`}>View details <ArrowUpRight size={15} aria-hidden="true" /></Link>{!admin && <Link className="management-link management-review-link" href={managementHref(role, filters, product.id, true)} aria-label={`Edit ${product.name}`}>Edit</Link>}</div></td>
               </tr>
             ))}</tbody>
           </table>

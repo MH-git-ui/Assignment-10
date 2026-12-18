@@ -13,6 +13,7 @@ import { AdminApplications } from "../../seller-applications/admin-applications"
 import { AddProduct } from "../../add-product/add-product";
 import { ManagedProducts } from "../../product-management/managed-products";
 import { ManagedProductDetails } from "../../product-management/managed-product-detail";
+import { EditProduct } from "../../product-management/edit-product";
 import { readProductFilters } from "../../../../lib/product-management";
 
 type DashboardProps = {
@@ -26,7 +27,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
 
   const path = section?.join("/") || "";
   const sections = dashboardSections[role];
-  const productId = role !== "buyer" && section?.length === 2 && section[0] === "products" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
+  const editProduct = role === "seller" && section?.length === 3 && section[2] === "edit";
+  const productId = role !== "buyer" && section && (section.length === 2 || editProduct) && section[0] === "products" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
   const current = sections.find((item) => item.path === (productId ? "products" : path));
   if (!current) notFound();
 
@@ -71,7 +73,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
         </div>
         <div className="dashboard-content">
           {welcome === "1" && overview && <RegistrationNotice />}
-          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : productId ? "Product details" : current.label}</h1>
+          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : productId ? (editProduct ? "Edit product" : "Product details") : current.label}</h1>
           {overview && (
             <>
               <section className="dashboard-panel" aria-labelledby="dashboard-account-heading">
@@ -94,7 +96,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           {sellerApplications && <AdminApplications cookie={requestHeaders.get("cookie")} statusParam={status} pageParam={page} />}
           {addProduct && <AddProduct cookie={requestHeaders.get("cookie")} />}
           {manageProducts && <ManagedProducts role={role} cookie={requestHeaders.get("cookie")} filters={filters} />}
-          {productId && role !== "buyer" && <ManagedProductDetails role={role} cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
+          {productId && editProduct && <EditProduct cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
+          {productId && !editProduct && role !== "buyer" && <ManagedProductDetails role={role} cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
           {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>

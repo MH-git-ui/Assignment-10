@@ -24,6 +24,7 @@ export type ManagedProductDetail = ManagedProduct & {
   tags: string[];
   software: string[];
   updatedAt: string | null;
+  hasProductFile: boolean;
 };
 
 type ManagedList = { products: ManagedProduct[]; pagination: { page: number; pageSize: number; total: number; totalPages: number } };
@@ -44,12 +45,12 @@ export function readProductFilters(status?: string, q?: string, page?: string): 
   };
 }
 
-export function managementHref(role: ManagementRole, filters: ManagementFilters, id?: string) {
+export function managementHref(role: ManagementRole, filters: ManagementFilters, id?: string, edit = false) {
   const search = new URLSearchParams();
   if (filters.status !== "all") search.set("status", filters.status);
   if (filters.q) search.set("q", filters.q);
   if (filters.page > 1) search.set("page", String(filters.page));
-  return `/dashboard/${role}/products${id ? `/${id}` : ""}${search.size ? `?${search}` : ""}`;
+  return `/dashboard/${role}/products${id ? `/${id}${edit ? "/edit" : ""}` : ""}${search.size ? `?${search}` : ""}`;
 }
 
 async function managementRequest<T>(path: string, cookieHeader: string | null, mutation?: { body: unknown; origin: string | null }): Promise<ManagementResult<T>> {
@@ -84,4 +85,8 @@ export function fetchManagedProduct(role: ManagementRole, id: string, cookie: st
 
 export function requestModeration(id: string, cookie: string | null, origin: string | null, body: unknown) {
   return managementRequest<{ product: { id: string; status: ManagedStatus; revision: number; deleted: boolean } }>(`/api/admin/products/${encodeURIComponent(id)}/moderate`, cookie, { origin, body });
+}
+
+export function requestSellerManagement(id: string, cookie: string | null, origin: string | null, body: unknown) {
+  return managementRequest<{ product: { id: string; status: ManagedStatus; revision: number; deleted: boolean } }>(`/api/seller/products/${encodeURIComponent(id)}/manage`, cookie, { origin, body });
 }
