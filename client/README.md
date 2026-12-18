@@ -1,6 +1,6 @@
 # PixelMart client
 
-PixelMart is a marketplace for digital products from independent creators. This first section includes the public home hero, navigation, and a reusable search form. The Explore page reads searches from its `q` URL parameter. Product results will come from the server catalog when that section is implemented.
+PixelMart is a marketplace for digital products from independent creators. Explore Products lists approved products from the server catalog. Search, filters, sorting, and pagination are stored in the URL so results can be shared and reloaded.
 
 ## Run locally
 
@@ -12,6 +12,8 @@ pnpm dev
 ```
 
 Open `http://localhost:3000`. Run `pnpm build` to compile the production client and check its TypeScript types.
+
+Start the PixelMart server with MongoDB to load products on `/explore`. The client uses `http://127.0.0.1:5000` by default. To change the API origin, copy `.env.example` to `.env.local` and set `PIXELMART_API_URL`. Set `PIXELMART_CURRENCY` to the catalog's three-letter currency code. Prices display in USD by default.
 
 ## Artwork
 
