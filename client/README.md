@@ -19,6 +19,8 @@ The client uses Better Auth for `/login` and `/register`. Browser requests to `/
 
 After login, `/dashboard` redirects to `/dashboard/buyer`, `/dashboard/seller`, or `/dashboard/admin` based on the verified account role. Each role uses a shared dashboard shell with role-specific navigation. Each dashboard page checks its corresponding Express API endpoint before rendering. Guests are sent to login and forbidden or blocked users to `/unauthorized`. Dashboard feature sections are ready for subsequent implementation.
 
+Active Buyers can apply at `/become-a-seller` and track the application status. The Admin's `/dashboard/admin/sellers` page lists applications with status filters, pagination, approval and rejection controls. Approved accounts receive Seller Dashboard access immediately when the next protected request verifies the session. Rejected applicants see the reason and can submit a revised application.
+
 ## Artwork
 
 The built-in ImageGen tool created `public/marketplace-hero.webp` from the prompt below.

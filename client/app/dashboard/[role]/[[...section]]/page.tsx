@@ -9,14 +9,15 @@ import { dashboardHref, isRole, roleLabels } from "../../../../lib/roles";
 import { RegistrationNotice } from "../../../profile/registration-notice";
 import { DashboardUnavailable } from "../../dashboard-message";
 import { dashboardSections } from "../../dashboard-routes";
+import { AdminApplications } from "../../seller-applications/admin-applications";
 
 type DashboardProps = {
   params: Promise<{ role: string; section?: string[] }>;
-  searchParams: Promise<{ welcome?: string }>;
+  searchParams: Promise<{ welcome?: string; status?: string; page?: string }>;
 };
 
 export default async function RoleDashboard({ params, searchParams }: DashboardProps) {
-  const [{ role, section }, { welcome }, requestHeaders] = await Promise.all([params, searchParams, headers()]);
+  const [{ role, section }, { welcome, status, page }, requestHeaders] = await Promise.all([params, searchParams, headers()]);
   if (!isRole(role)) notFound();
 
   const path = section?.join("/") || "";
@@ -32,6 +33,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const { user } = session;
   const overview = path === "";
   const profile = path === "profile";
+  const sellerApplications = role === "admin" && path === "sellers";
 
   return (
     <section className="dashboard" aria-labelledby="dashboard-heading">
@@ -69,7 +71,10 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
                 <AccountDetails user={user} />
                 <Link className="dashboard-message-link" href={role === "admin" ? "/profile" : dashboardHref(role, "profile")}>View profile <ArrowUpRight size={16} aria-hidden="true" /></Link>
               </section>
-              {role === "buyer" && <Link className="dashboard-browse" href="/explore">Explore digital products <ArrowUpRight size={18} aria-hidden="true" /></Link>}
+              {role === "buyer" && <>
+                <Link className="dashboard-browse" href="/explore">Explore digital products <ArrowUpRight size={18} aria-hidden="true" /></Link>
+                <Link className="dashboard-browse" href="/become-a-seller">Become a seller <ArrowUpRight size={18} aria-hidden="true" /></Link>
+              </>}
             </>
           )}
           {profile && (
@@ -78,7 +83,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
               <AccountDetails user={user} />
             </section>
           )}
-          {!overview && !profile && (
+          {sellerApplications && <AdminApplications cookie={requestHeaders.get("cookie")} statusParam={status} pageParam={page} />}
+          {!overview && !profile && !sellerApplications && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>
               <Link className="dashboard-message-link" href={dashboardHref(role)}>Back to overview</Link>

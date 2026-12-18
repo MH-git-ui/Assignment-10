@@ -4,7 +4,7 @@ import { AuthForm } from "../auth-form";
 
 export const metadata: Metadata = { title: "Log in" };
 
-export default async function LoginPage({ searchParams }: { searchParams: Promise<{ google?: string }> }) {
-  const [{ google }, googleEnabled] = await Promise.all([searchParams, googleSignInEnabled()]);
-  return <AuthForm mode="login" googleEnabled={googleEnabled} googleError={google === "error"} />;
+export default async function LoginPage({ searchParams }: { searchParams: Promise<{ google?: string; next?: string }> }) {
+  const [{ google, next }, googleEnabled] = await Promise.all([searchParams, googleSignInEnabled()]);
+  return <AuthForm mode="login" googleEnabled={googleEnabled} googleError={google === "error"} returnTo={next === "/become-a-seller" ? next : undefined} />;
 }

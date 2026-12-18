@@ -13,7 +13,7 @@ function errorMessage(error: { message?: string; status?: number }) {
   return error.message || "We couldn’t complete your request. Try again.";
 }
 
-export function AuthForm({ mode, googleEnabled, googleError }: { mode: "login" | "register"; googleEnabled: boolean; googleError?: boolean }) {
+export function AuthForm({ mode, googleEnabled, googleError, returnTo }: { mode: "login" | "register"; googleEnabled: boolean; googleError?: boolean; returnTo?: "/become-a-seller" }) {
   const router = useRouter();
   const registering = mode === "register";
   const [pending, setPending] = useState<"email" | "google" | null>(null);
@@ -45,7 +45,8 @@ export function AuthForm({ mode, googleEnabled, googleError }: { mode: "login" |
         setPending(null);
         return;
       }
-      router.replace(registering ? "/dashboard?welcome=1" : "/dashboard");
+      const destination = returnTo ?? "/dashboard";
+      router.replace(registering ? `${destination}?welcome=1` : destination);
     } catch {
       setError("Authentication is temporarily unavailable. Try again in a moment.");
       setPending(null);
@@ -57,7 +58,7 @@ export function AuthForm({ mode, googleEnabled, googleError }: { mode: "login" |
     setPending("google");
     setError("");
     try {
-      const { error: providerError } = await authClient.signIn.social({ provider: "google", callbackURL: "/dashboard", errorCallbackURL: "/login?google=error" });
+      const { error: providerError } = await authClient.signIn.social({ provider: "google", callbackURL: returnTo ?? "/dashboard", errorCallbackURL: `/login?google=error${returnTo ? `&next=${encodeURIComponent(returnTo)}` : ""}` });
       if (providerError) {
         setError(errorMessage(providerError));
         setPending(null);
@@ -102,7 +103,7 @@ export function AuthForm({ mode, googleEnabled, googleError }: { mode: "login" |
       </form>
       <p className="auth-switch">
         {registering ? "Already have an account? " : "New to PixelMart? "}
-        <Link href={registering ? "/login" : "/register"}>{registering ? "Log in" : "Create an account"}</Link>
+        <Link href={`${registering ? "/login" : "/register"}${returnTo ? `?next=${encodeURIComponent(returnTo)}` : ""}`}>{registering ? "Log in" : "Create an account"}</Link>
       </p>
     </>
   );

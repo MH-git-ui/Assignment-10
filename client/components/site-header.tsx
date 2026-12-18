@@ -14,6 +14,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { data: session } = authClient.useSession();
   const inDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+  const admin = session?.user && "role" in session.user && session.user.role === "admin";
 
   return (
     <header className="site-header">
@@ -30,6 +31,7 @@ export function SiteHeader() {
               {label}
             </Link>
           ))}
+          {!admin && <Link href="/become-a-seller" aria-current={pathname === "/become-a-seller" ? "page" : undefined}>Become a seller</Link>}
           {!inDashboard && <div className="site-account">
             {session?.user ? (
               <>

@@ -1,0 +1,249 @@
+.seller-page {
+  padding-block: clamp(2rem, 4.8vw, 4.25rem) 4rem;
+}
+
+.seller-intro {
+  max-width: 48rem;
+  margin-bottom: clamp(1.6rem, 3vw, 2.8rem);
+}
+
+.seller-page h1 {
+  margin: 0 0 0.75rem;
+  font: 800 clamp(3rem, 6vw, 5rem) / 0.98 var(--display-font);
+  letter-spacing: -0.06em;
+}
+
+.seller-intro p, .seller-panel > p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.seller-intro p {
+  max-width: 41rem;
+  font-size: clamp(1rem, 1.6vw, 1.16rem);
+}
+
+.seller-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.seller-process {
+  display: grid;
+  gap: 1.3rem;
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border: 1px solid #e0d8f1;
+  border-radius: 1rem;
+  background: #eee9f6;
+}
+
+.seller-process h2, .seller-panel h2 {
+  margin: 0;
+  font: 760 clamp(1.35rem, 2vw, 1.75rem) / 1.15 var(--display-font);
+  letter-spacing: -0.028em;
+  overflow-wrap: anywhere;
+}
+
+.seller-process > div {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.7rem;
+}
+
+.seller-process svg { color: var(--violet); }
+.seller-process p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.seller-content, .seller-admin, .seller-admin-list {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.seller-panel {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.8vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: white;
+}
+
+.seller-panel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.seller-form, .seller-review-form {
+  display: grid;
+  gap: 1.05rem;
+  margin-top: 1.3rem;
+}
+
+.seller-field {
+  display: grid;
+  min-width: 0;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.seller-field small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.seller-field input, .seller-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #d7d0df;
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--ink);
+  font: 400 1rem / 1.5 var(--body-font);
+}
+
+.seller-field textarea { resize: vertical; }
+.seller-field small { text-align: right; }
+.seller-field .seller-label small { text-align: start; }
+
+.seller-primary, .seller-reject {
+  display: inline-flex;
+  min-height: 2.9rem;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: 0.55rem;
+  background: var(--violet);
+  color: white;
+  font-weight: 670;
+  cursor: pointer;
+}
+
+.seller-primary:hover:not(:disabled) { background: var(--violet-hover); }
+.seller-primary:disabled, .seller-reject:disabled { opacity: 0.65; cursor: wait; }
+
+.seller-reject {
+  border-color: #e4b8ba;
+  background: white;
+  color: #982d35;
+}
+
+.seller-reject:hover:not(:disabled) { background: #fff0f0; }
+
+.seller-error, .seller-reason {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #ecc6c6;
+  border-radius: 0.5rem;
+  background: #fff4f4;
+  color: #882c33;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.seller-reason { margin-block: 0.85rem; }
+.seller-reason p { margin: 0.3rem 0 0; white-space: pre-wrap; }
+
+.seller-status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  font-size: 0.78rem;
+  font-weight: 720;
+}
+
+.seller-status-pending { background: #fff3d7; border-color: #efdba9; color: #795619; }
+.seller-status-approved { background: #e5f5eb; border-color: #b8dfc7; color: #26613d; }
+.seller-status-rejected { background: #ffebeb; border-color: #ecc6c6; color: #882c33; }
+
+.seller-details {
+  display: grid;
+  margin: 1.15rem 0;
+}
+
+.seller-details div {
+  display: grid;
+  grid-template-columns: minmax(5.25rem, 0.25fr) minmax(0, 0.75fr);
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.seller-details dt { color: var(--muted); }
+.seller-details dd { margin: 0; font-weight: 550; overflow-wrap: anywhere; }
+
+.seller-text-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: var(--violet);
+  font-weight: 665;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.seller-content > .seller-dashboard-link { justify-self: start; }
+.seller-panel > .seller-text-link { margin-top: 0.85rem; }
+.seller-panel > .seller-description + p { margin-top: 0.85rem; }
+
+.seller-admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.seller-filter-tabs, .seller-review-actions, .seller-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.seller-filter-tabs a, .seller-pagination a {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: white;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.seller-filter-tabs a[aria-current="page"], .seller-filter-tabs a:hover, .seller-pagination a:hover {
+  border-color: var(--violet);
+  color: var(--violet);
+}
+
+.seller-admin-card { max-width: 53rem; }
+.seller-description p { margin: 0.35rem 0 0; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.seller-review-form { padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.seller-review-unavailable { margin-top: 1rem !important; }
+.seller-pagination { justify-content: center; color: var(--muted); }
+
+@media (max-width: 740px) {
+  .seller-layout { grid-template-columns: minmax(0, 1fr); }
+  .seller-process { grid-row: 2; }
+  .seller-status { flex-shrink: 0; }
+  .seller-details div { grid-template-columns: 4.5rem minmax(0, 1fr); }
+}
