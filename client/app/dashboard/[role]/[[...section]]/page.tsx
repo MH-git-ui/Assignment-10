@@ -10,6 +10,7 @@ import { RegistrationNotice } from "../../../profile/registration-notice";
 import { DashboardUnavailable } from "../../dashboard-message";
 import { dashboardSections } from "../../dashboard-routes";
 import { AdminApplications } from "../../seller-applications/admin-applications";
+import { AddProduct } from "../../add-product/add-product";
 
 type DashboardProps = {
   params: Promise<{ role: string; section?: string[] }>;
@@ -34,6 +35,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const overview = path === "";
   const profile = path === "profile";
   const sellerApplications = role === "admin" && path === "sellers";
+  const addProduct = role === "seller" && path === "products/add";
 
   return (
     <section className="dashboard" aria-labelledby="dashboard-heading">
@@ -84,7 +86,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
             </section>
           )}
           {sellerApplications && <AdminApplications cookie={requestHeaders.get("cookie")} statusParam={status} pageParam={page} />}
-          {!overview && !profile && !sellerApplications && (
+          {addProduct && <AddProduct cookie={requestHeaders.get("cookie")} />}
+          {!overview && !profile && !sellerApplications && !addProduct && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>
               <Link className="dashboard-message-link" href={dashboardHref(role)}>Back to overview</Link>

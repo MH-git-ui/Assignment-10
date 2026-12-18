@@ -21,6 +21,8 @@ After login, `/dashboard` redirects to `/dashboard/buyer`, `/dashboard/seller`, 
 
 Active Buyers can apply at `/become-a-seller` and track the application status. The Admin's `/dashboard/admin/sellers` page lists applications with status filters, pagination, approval and rejection controls. Approved accounts receive Seller Dashboard access immediately when the next protected request verifies the session. Rejected applicants see the reason and can submit a revised application.
 
+Approved Sellers can submit digital products at `/dashboard/seller/products/add`. The form loads active categories and supported upload types from the server. Images use public URLs, while the digital product file is sent through the same-origin server API and stored privately by Express. Successful submissions remain pending until an Admin approves the product.
+
 ## Artwork
 
 The built-in ImageGen tool created `public/marketplace-hero.webp` from the prompt below.
