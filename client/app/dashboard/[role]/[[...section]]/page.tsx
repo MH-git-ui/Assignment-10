@@ -11,6 +11,8 @@ import { RegistrationNotice } from "../../../profile/registration-notice";
 import { DashboardUnavailable } from "../../dashboard-message";
 import { dashboardSections } from "../../dashboard-routes";
 import { AdminApplications } from "../../seller-applications/admin-applications";
+import { AdminUserDetails, AdminUsers } from "../../admin-users/admin-users";
+import { readUserFilters } from "../../../../lib/admin-users";
 import { AddProduct } from "../../add-product/add-product";
 import { ManagedProducts } from "../../product-management/managed-products";
 import { ManagedProductDetails } from "../../product-management/managed-product-detail";
@@ -39,6 +41,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const editProduct = role === "seller" && section?.length === 3 && section[2] === "edit";
   const productId = role !== "buyer" && section && (section.length === 2 || editProduct) && section[0] === "products" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
   const orderId = role === "buyer" && section?.length === 2 && section[0] === "purchases" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
+  const userId = role === "admin" && section?.length === 2 && section[0] === "users" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
+  const manageUsers = role === "admin" && path === "users";
   const reviewProductId = role === "buyer" && section?.length === 2 && section[0] === "reviews" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
   const purchases = role === "buyer" && path === "purchases";
   const myReviews = role === "buyer" && path === "reviews";
@@ -48,12 +52,12 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const numericPage = typeof page === "string" && /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1;
   const reviewPage = readReviewPage(page);
   const sellerReviewFilters = readSellerReviewFilters(product, rating);
-  const current = sections.find((item) => item.path === (productId ? "products" : orderId ? "purchases" : reviewProductId ? "reviews" : path));
+  const current = sections.find((item) => item.path === (productId ? "products" : orderId ? "purchases" : userId ? "users" : reviewProductId ? "reviews" : path));
   if (!current) notFound();
 
   const session = await getAccount(requestHeaders.get("cookie"), role);
   if (session.status === "guest") {
-    if (orderId || reviewProductId) redirect(loginHref(dashboardHref(role, path)));
+    if (orderId || reviewProductId || manageUsers || userId) redirect(loginHref(dashboardHref(role, path)));
     if (purchases) redirect(loginHref(purchasesHref(numericPage)));
     if (myReviews) redirect(loginHref(myReviewsHref(reviewPage)));
     if (sellerReviews) redirect(loginHref(sellerReviewsHref(sellerReviewFilters, reviewPage)));
@@ -100,7 +104,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
         </div>
         <div className="dashboard-content">
           {welcome === "1" && overview && <RegistrationNotice />}
-          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : productId ? (editProduct ? "Edit product" : "Product details") : orderId ? "Order details" : reviewProductId ? "Product review" : current.label}</h1>
+          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : productId ? (editProduct ? "Edit product" : "Product details") : orderId ? "Order details" : userId ? "User details" : reviewProductId ? "Product review" : current.label}</h1>
           {overview && (
             <>
               <section className="dashboard-panel" aria-labelledby="dashboard-account-heading">
@@ -123,6 +127,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
             </section>
           )}
           {sellerApplications && <AdminApplications cookie={requestHeaders.get("cookie")} statusParam={status} pageParam={page} />}
+          {manageUsers && <AdminUsers cookie={requestHeaders.get("cookie")} adminId={user.id} filters={readUserFilters(q, page)} />}
+          {userId && <AdminUserDetails id={userId} cookie={requestHeaders.get("cookie")} adminId={user.id} filters={readUserFilters(q, page)} />}
           {addProduct && <AddProduct cookie={requestHeaders.get("cookie")} />}
           {manageProducts && <ManagedProducts role={role} cookie={requestHeaders.get("cookie")} filters={filters} />}
           {productId && editProduct && <EditProduct cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
@@ -134,7 +140,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           {sellerReport === "sales" && <SellerSales cookie={requestHeaders.get("cookie")} page={numericPage} />}
           {sellerReport === "earnings" && <SellerEarnings cookie={requestHeaders.get("cookie")} page={numericPage} />}
           {sellerReviews && <SellerReviews cookie={requestHeaders.get("cookie")} filters={sellerReviewFilters} page={reviewPage} />}
-          {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && !sellerReport && !sellerReviews && (
+          {!overview && !profile && !sellerApplications && !manageUsers && !userId && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && !sellerReport && !sellerReviews && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>
               <Link className="dashboard-message-link" href={dashboardHref(role)}>Back to overview</Link>

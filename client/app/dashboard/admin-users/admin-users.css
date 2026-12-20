@@ -1,0 +1,71 @@
+.admin-users-table td {
+  overflow-wrap: anywhere;
+}
+
+.admin-users-table .admin-user-name small {
+  display: block;
+  color: var(--muted);
+}
+
+.admin-user-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.45rem 0.75rem;
+}
+
+.admin-user-status-controls {
+  max-width: 21rem;
+  overflow-wrap: anywhere;
+}
+
+.admin-user-status-controls p {
+  margin: 0.2rem 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.admin-user-status-controls button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.admin-user-status-controls .admin-user-error,
+.admin-user-status-controls .admin-user-notice {
+  margin: 0.4rem 0 0;
+}
+
+.admin-user-error {
+  color: #882c33;
+}
+
+.admin-user-notice {
+  color: #26613d;
+}
+
+.admin-user-detail {
+  max-width: 43rem;
+}
+
+.admin-user-detail > .management-link {
+  min-height: 2.5rem;
+}
+
+.admin-user-detail .admin-user-status-controls,
+.admin-user-detail .admin-user-self {
+  margin-top: 1rem;
+}
+
+@media (max-width: 740px) {
+  .admin-users-table .admin-user-name {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .admin-users-table td[data-label="Email"] {
+    grid-column: 1 / -1;
+  }
+
+  .admin-users-table .management-action-cell {
+    justify-content: flex-start;
+  }
+}
