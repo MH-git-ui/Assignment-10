@@ -55,17 +55,17 @@ export default async function BecomeASeller({ searchParams }: { searchParams: Pr
         <div className="seller-content">
           {application && (
             <section className="seller-panel" aria-labelledby="application-heading">
-              <div className="seller-panel-heading"><h2 id="application-heading">Your application</h2><ApplicationStatusBadge status={application.status} /></div>
+              <div className="seller-panel-heading"><h2 id="application-heading">{application.source === "admin" ? "Your Seller access" : "Your application"}</h2><ApplicationStatusBadge status={application.status} /></div>
               <dl className="seller-details">
                 <div><dt>Store name</dt><dd>{application.storeName}</dd></div>
-                <div><dt>Submitted</dt><dd>{formatDate(application.submittedAt)}</dd></div>
-                {application.reviewedAt && <div><dt>Reviewed</dt><dd>{formatDate(application.reviewedAt)}</dd></div>}
+                <div><dt>{application.source === "admin" ? "Granted" : "Submitted"}</dt><dd>{formatDate(application.submittedAt)}</dd></div>
+                {application.source !== "admin" && application.reviewedAt && <div><dt>Reviewed</dt><dd>{formatDate(application.reviewedAt)}</dd></div>}
                 {application.portfolioUrl && <div><dt>Portfolio</dt><dd><a className="seller-text-link" href={application.portfolioUrl} target="_blank" rel="noopener noreferrer">View portfolio</a></dd></div>}
               </dl>
-              <div className="seller-description"><strong>Store description</strong><p>{application.description}</p></div>
+              {application.description && <div className="seller-description"><strong>Store description</strong><p>{application.description}</p></div>}
               {application.status === "pending" && <p role="status">Your application is waiting for Admin review. Check back for an update.</p>}
               {application.status === "rejected" && <div className="seller-reason"><strong>Rejection reason</strong><p>{application.rejectionReason}</p></div>}
-              {application.status === "approved" && seller && <p role="status">Your store application has been approved.</p>}
+              {application.status === "approved" && seller && <p role="status">{application.source === "admin" ? "An Admin granted you Seller access." : "Your store application has been approved."}</p>}
               {application.status === "approved" && !seller && <p>Seller access is currently unavailable for this account.</p>}
               {application.status === "pending" && <a className="seller-text-link" href="/become-a-seller">Refresh status</a>}
             </section>

@@ -7,6 +7,7 @@ import type { AccountStatus, UserFilters } from "../../../lib/admin-users";
 import { loginHref } from "../../../lib/auth-return";
 import { roleLabels } from "../../../lib/roles";
 import { AccountStatusControls } from "./account-status-controls";
+import { UserRoleForm } from "./user-role-form";
 import "../product-management/product-management.css";
 import "./admin-users.css";
 
@@ -60,6 +61,7 @@ export async function AdminUsers({ cookie, filters, adminId }: AdminUsersProps) 
                 <td className="management-action-cell">
                   <div className="admin-user-actions">
                     <Link className="management-link management-review-link" href={adminUsersHref(filters, user.id)} aria-label={`View details for ${user.name}`}>View details <ArrowUpRight size={15} aria-hidden="true" /></Link>
+                    <Link className="management-link management-review-link" href={`${adminUsersHref(filters, user.id)}#change-role`} aria-label={`Change role for ${user.name}`}>Change role</Link>
                     {user.id !== adminId && <AccountStatusControls user={user} />}
                   </div>
                 </td>
@@ -104,6 +106,7 @@ export async function AdminUserDetails({ id, cookie, filters, adminId }: AdminUs
         </dl>
         {user.id === adminId ? <p className="admin-user-self">Your account</p> : <AccountStatusControls user={user} />}
       </section>
+      <UserRoleForm key={user.id} user={user} ownAccount={user.id === adminId} />
     </div>
   );
 }

@@ -13,6 +13,7 @@ export type SellerApplication = {
   submittedAt: string;
   reviewedAt?: string;
   rejectionReason?: string;
+  source?: "admin";
 };
 
 export type AdminApplication = {

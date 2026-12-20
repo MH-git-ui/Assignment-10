@@ -13,10 +13,15 @@ export type ManagedUser = {
   revision: number;
 };
 
-type UserDetails = ManagedUser & { emailVerified: boolean; updatedAt: string | null };
+export type UserDetails = ManagedUser & {
+  emailVerified: boolean;
+  updatedAt: string | null;
+  sellerStoreName: string;
+  sellerStoreApproved: boolean;
+};
 type UserList = { users: ManagedUser[]; pagination: { page: number; pageSize: number; total: number; totalPages: number } };
 type UserManagementResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string; code?: string };
-export type UserStatusState = { error?: string; notice?: string };
+export type UserChangeState = { error?: string; notice?: string };
 export type UserFilters = { q: string; page: number };
 
 export const adminUsersPath = "/dashboard/admin/users";
@@ -38,7 +43,7 @@ export function adminUsersHref(filters: UserFilters, id?: string) {
 
 async function usersRequest<T>(path: string, cookieHeader: string | null, mutation?: {
   origin: string | null;
-  body: { status: AccountStatus; revision: number };
+  body: { status: AccountStatus; revision: number } | { role: Role; revision: number; storeName?: string };
 }): Promise<UserManagementResult<T>> {
   const cookie = authCookies(cookieHeader);
   if (!cookie) return { ok: false, status: 401, error: "Log in to continue." };
@@ -83,4 +88,8 @@ export function fetchUser(id: string, cookie: string | null) {
 
 export function requestAccountStatus(id: string, status: AccountStatus, revision: number, cookie: string | null, origin: string | null) {
   return usersRequest<{ user: ManagedUser }>(`${usersApiPath}/${encodeURIComponent(id)}/status`, cookie, { origin, body: { status, revision } });
+}
+
+export function requestAccountRole(id: string, role: Role, revision: number, storeName: string | undefined, cookie: string | null, origin: string | null) {
+  return usersRequest<{ user: ManagedUser; ownAccount: boolean }>(`${usersApiPath}/${encodeURIComponent(id)}/role`, cookie, { origin, body: { role, revision, storeName } });
 }
