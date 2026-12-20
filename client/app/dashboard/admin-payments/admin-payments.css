@@ -1,0 +1,63 @@
+.admin-payment-table td,
+.admin-payment-detail code {
+  overflow-wrap: anywhere;
+}
+
+.admin-payment-table code,
+.admin-payment-detail code {
+  font-size: 0.78rem;
+}
+
+.admin-payment-table small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+}
+
+.admin-payment-table .management-status,
+.admin-payment-amount {
+  white-space: nowrap;
+}
+
+.admin-payment-amount {
+  font-weight: 680;
+}
+
+.admin-payment-detail > .management-link {
+  min-height: 2.5rem;
+}
+
+.admin-payment-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.admin-payment-detail .management-details-list a {
+  min-width: 0;
+}
+
+.admin-payment-detail .management-details-list a svg {
+  flex: none;
+}
+
+@media (max-width: 1020px) {
+  .admin-payment-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 740px) {
+  .admin-payment-table :is(.admin-payment-reference, .admin-payment-order, .admin-payment-buyer) {
+    grid-column: 1 / -1;
+  }
+
+  .admin-payment-table .admin-payment-reference {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .admin-payment-table .management-action-cell {
+    justify-content: flex-start;
+  }
+}
