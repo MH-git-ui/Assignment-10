@@ -1,0 +1,89 @@
+.admin-order-table td,
+.admin-order-details code {
+  overflow-wrap: anywhere;
+}
+
+.admin-order-table small,
+.admin-order-items small {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+}
+
+.admin-order-reference code,
+.admin-order-details code {
+  font-size: 0.79rem;
+}
+
+.admin-order-total {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-order-table .management-status {
+  white-space: nowrap;
+}
+
+.admin-order-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.admin-order-details > .management-link {
+  min-height: 2.5rem;
+}
+
+.admin-order-items {
+  padding: 0;
+  margin: 0.7rem 0 0;
+  list-style: none;
+}
+
+.admin-order-items li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.admin-order-items li:last-child {
+  padding-bottom: 0;
+}
+
+.admin-order-item-price {
+  text-align: right;
+}
+
+@media (max-width: 1020px) {
+  .admin-order-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 741px) {
+  .admin-order-table .admin-order-reference {
+    white-space: nowrap;
+  }
+
+  .admin-order-table .admin-order-buyer {
+    min-width: 11rem;
+  }
+}
+
+@media (max-width: 740px) {
+  .admin-order-table :is(.admin-order-reference, .admin-order-buyer, .admin-order-products) {
+    grid-column: 1 / -1;
+  }
+
+  .admin-order-table .admin-order-reference {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .admin-order-table .management-action-cell {
+    justify-content: flex-start;
+  }
+}
