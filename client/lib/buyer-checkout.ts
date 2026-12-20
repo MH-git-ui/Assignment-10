@@ -36,7 +36,7 @@ export type CheckoutOrder = {
 type Result<T> = { ok: true; data: T } | { ok: false; status: number; error: string; activeOrderId?: string };
 export type PaymentResult = { orderId: string; paymentStatus: string; paymentState: string | null; url?: string };
 
-async function buyerRequest<T>(path: string, cookieHeader: string | null, options?: { method: "POST" | "DELETE"; origin: string | null; body?: unknown; timeout?: number }): Promise<Result<T>> {
+export async function buyerRequest<T>(path: string, cookieHeader: string | null, options?: { method: "POST" | "PATCH" | "DELETE"; origin: string | null; body?: unknown; timeout?: number }): Promise<Result<T>> {
   const cookie = authCookies(cookieHeader);
   if (!cookie) return { ok: false, status: 401, error: "Sign in required." };
   const headers = new Headers({ cookie });

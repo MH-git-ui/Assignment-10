@@ -7,6 +7,8 @@ import { createPriceFormatter } from "../../../lib/catalog-price";
 import { categoryLabel, exploreHref, readCatalogQuery } from "../../explore/catalog";
 import type { SearchParams } from "../../explore/catalog";
 import { ProductGallery } from "./product-gallery";
+import { ProductReviews } from "./product-reviews";
+import { readReviewPage } from "../../../lib/product-reviews";
 import { PurchaseActions } from "../../checkout/purchase-actions";
 import { RegistrationNotice } from "../../profile/registration-notice";
 import "./product-details.css";
@@ -100,6 +102,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
           )}
         </section>
       </div>
+      <ProductReviews productId={product.id} page={readReviewPage(search.reviewsPage)} catalogSearch={backHref.slice("/explore".length)} />
     </article>
   );
 }

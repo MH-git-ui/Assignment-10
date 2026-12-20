@@ -17,6 +17,8 @@ import { ManagedProductDetails } from "../../product-management/managed-product-
 import { EditProduct } from "../../product-management/edit-product";
 import { readProductFilters } from "../../../../lib/product-management";
 import { MyPurchases, PurchaseDetails, purchasesHref } from "../../purchases/my-purchases";
+import { MyReviews, ReviewEditor } from "../../reviews/my-reviews";
+import { myReviewsHref, readReviewPage } from "../../../../lib/product-reviews";
 
 type DashboardProps = {
   params: Promise<{ role: string; section?: string[] }>;
@@ -32,13 +34,21 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const editProduct = role === "seller" && section?.length === 3 && section[2] === "edit";
   const productId = role !== "buyer" && section && (section.length === 2 || editProduct) && section[0] === "products" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
   const orderId = role === "buyer" && section?.length === 2 && section[0] === "purchases" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
+  const reviewProductId = role === "buyer" && section?.length === 2 && section[0] === "reviews" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
   const purchases = role === "buyer" && path === "purchases";
+  const myReviews = role === "buyer" && path === "reviews";
   const purchasePage = typeof page === "string" && /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1;
-  const current = sections.find((item) => item.path === (productId ? "products" : orderId ? "purchases" : path));
+  const reviewPage = readReviewPage(page);
+  const current = sections.find((item) => item.path === (productId ? "products" : orderId ? "purchases" : reviewProductId ? "reviews" : path));
   if (!current) notFound();
 
   const session = await getAccount(requestHeaders.get("cookie"), role);
-  if (session.status === "guest") redirect(orderId ? loginHref(dashboardHref(role, path)) : purchases ? loginHref(purchasesHref(purchasePage)) : "/login");
+  if (session.status === "guest") {
+    if (orderId || reviewProductId) redirect(loginHref(dashboardHref(role, path)));
+    if (purchases) redirect(loginHref(purchasesHref(purchasePage)));
+    if (myReviews) redirect(loginHref(myReviewsHref(reviewPage)));
+    redirect("/login");
+  }
   if (session.status === "forbidden") redirect("/unauthorized");
   if (session.status === "unavailable") return <DashboardUnavailable href={dashboardHref(role, path)} />;
 
@@ -78,7 +88,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
         </div>
         <div className="dashboard-content">
           {welcome === "1" && overview && <RegistrationNotice />}
-          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : productId ? (editProduct ? "Edit product" : "Product details") : orderId ? "Order details" : current.label}</h1>
+          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : productId ? (editProduct ? "Edit product" : "Product details") : orderId ? "Order details" : reviewProductId ? "Product review" : current.label}</h1>
           {overview && (
             <>
               <section className="dashboard-panel" aria-labelledby="dashboard-account-heading">
@@ -106,7 +116,9 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           {productId && !editProduct && role !== "buyer" && <ManagedProductDetails role={role} cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
           {purchases && <MyPurchases cookie={requestHeaders.get("cookie")} page={purchasePage} />}
           {orderId && <PurchaseDetails cookie={requestHeaders.get("cookie")} id={orderId} />}
-          {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && !purchases && !orderId && (
+          {myReviews && <MyReviews cookie={requestHeaders.get("cookie")} page={reviewPage} />}
+          {reviewProductId && <ReviewEditor cookie={requestHeaders.get("cookie")} productId={reviewProductId} />}
+          {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>
               <Link className="dashboard-message-link" href={dashboardHref(role)}>Back to overview</Link>

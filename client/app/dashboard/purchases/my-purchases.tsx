@@ -5,6 +5,7 @@ import { ProductImage } from "../../../components/product-image";
 import { loginHref } from "../../../lib/auth-return";
 import { readCheckoutOrder, readPurchases } from "../../../lib/buyer-checkout";
 import { createPriceFormatter } from "../../../lib/catalog-price";
+import { myReviewsPath } from "../../../lib/product-reviews";
 import "./purchases.css";
 
 const dateFormat = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
@@ -102,7 +103,10 @@ export async function PurchaseDetails({ cookie, id }: { cookie: string | null; i
               <div className="purchase-thumbnail"><ProductImage src={item.thumbnailUrl} alt="" /></div>
               <div className="purchase-item-info"><strong>{item.name}</strong><span>{item.seller.displayName}</span><span>{fileLabel(item.fileType, item.fileSizeBytes)}</span></div>
               <div className="purchase-item-action"><strong>{money(item.totalInMinorUnits)}</strong>
-                {canDownload && <a className="purchase-button" href={`/api/buyer/purchases/${id}/items/${item.productId}/download`} aria-label={`Download ${item.name}`} referrerPolicy="no-referrer"><Download size={17} aria-hidden="true" /> Download</a>}
+                {canDownload && <>
+                  <a className="purchase-button" href={`/api/buyer/purchases/${id}/items/${item.productId}/download`} aria-label={`Download ${item.name}`} referrerPolicy="no-referrer"><Download size={17} aria-hidden="true" /> Download</a>
+                  <Link className="purchase-link" href={`${myReviewsPath}/${item.productId}`} aria-label={`Review ${item.name}`}>Review product</Link>
+                </>}
               </div>
             </li>
           ))}
