@@ -1,0 +1,94 @@
+.admin-review-table td,
+.admin-review-dialog {
+  overflow-wrap: anywhere;
+}
+
+.admin-review-table small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+}
+
+.admin-review-table .review-rating {
+  flex-wrap: nowrap;
+}
+
+.admin-review-table .management-danger {
+  white-space: nowrap;
+}
+
+.admin-review-comment,
+.admin-review-removal-reason,
+.admin-review-dialog blockquote {
+  white-space: pre-wrap;
+}
+
+.admin-review-removal {
+  min-width: 0;
+  max-width: 14rem;
+}
+
+.admin-review-removal-reason {
+  margin: 0.35rem 0 0;
+}
+
+.admin-review-dialog {
+  width: min(33rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: white;
+  color: var(--ink);
+  box-shadow: 0 1.25rem 3.5rem #211e2b26;
+}
+
+.admin-review-dialog::backdrop {
+  background: #211e2b80;
+}
+
+.admin-review-dialog h2 {
+  margin: 0;
+  font: 760 1.5rem / 1.15 var(--display-font);
+}
+
+.admin-review-dialog > p {
+  margin: 0.55rem 0;
+  color: var(--muted);
+}
+
+.admin-review-dialog blockquote {
+  max-height: 7rem;
+  overflow: auto;
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.8rem;
+  border-left: 0.18rem solid var(--line);
+  background: #f7f5fa;
+}
+
+.admin-review-removal-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.admin-review-removal-form .management-actions {
+  justify-content: flex-end;
+}
+
+.admin-review-removal-form .management-feedback {
+  margin: 0;
+}
+
+@media (max-width: 740px) {
+  .admin-review-table :is(.admin-review-author, .admin-review-product, .admin-review-comment) {
+    grid-column: 1 / -1;
+  }
+
+  .admin-review-table .admin-review-author {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .admin-review-table .management-action-cell {
+    justify-content: flex-start;
+  }
+}

@@ -14,9 +14,11 @@ import { AdminApplications } from "../../seller-applications/admin-applications"
 import { AdminUserDetails, AdminUsers } from "../../admin-users/admin-users";
 import { AdminOrderDetails, AdminOrders } from "../../admin-orders/admin-orders";
 import { AdminPaymentDetails, AdminPayments } from "../../admin-payments/admin-payments";
+import { AdminReviews } from "../../admin-reviews/admin-reviews";
 import { readUserFilters } from "../../../../lib/admin-users";
 import { readAdminOrderFilters } from "../../../../lib/admin-orders";
 import { readAdminPaymentFilters, readPaymentPath } from "../../../../lib/admin-payments";
+import { adminReviewsHref, readAdminReviewFilters } from "../../../../lib/admin-reviews";
 import { AddProduct } from "../../add-product/add-product";
 import { ManagedProducts } from "../../product-management/managed-products";
 import { ManagedProductDetails } from "../../product-management/managed-product-detail";
@@ -56,6 +58,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const myReviews = role === "buyer" && path === "reviews";
   const sellerProfile = role === "seller" && path === "profile";
   const sellerReviews = role === "seller" && path === "reviews";
+  const manageReviews = role === "admin" && path === "reviews";
   const sellerReport = role === "seller" && (path === "sales" || path === "earnings") ? path : undefined;
   const numericPage = typeof page === "string" && /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1;
   const reviewPage = readReviewPage(page);
@@ -69,6 +72,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
     if (purchases) redirect(loginHref(purchasesHref(numericPage)));
     if (myReviews) redirect(loginHref(myReviewsHref(reviewPage)));
     if (sellerReviews) redirect(loginHref(sellerReviewsHref(sellerReviewFilters, reviewPage)));
+    if (manageReviews) redirect(loginHref(adminReviewsHref(readAdminReviewFilters(status, page))));
     if (sellerReport) redirect(loginHref(sellerReportHref(sellerReport, numericPage)));
     if (sellerProfile) redirect(loginHref(sellerProfilePath));
     redirect("/login");
@@ -141,6 +145,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           {adminOrderId && <AdminOrderDetails id={adminOrderId} cookie={requestHeaders.get("cookie")} filters={readAdminOrderFilters(status, q, page)} />}
           {managePayments && <AdminPayments cookie={requestHeaders.get("cookie")} filters={readAdminPaymentFilters(status, q, page)} />}
           {paymentKey && <AdminPaymentDetails paymentKey={paymentKey} cookie={requestHeaders.get("cookie")} filters={readAdminPaymentFilters(status, q, page)} />}
+          {manageReviews && <AdminReviews cookie={requestHeaders.get("cookie")} filters={readAdminReviewFilters(status, page)} />}
           {addProduct && <AddProduct cookie={requestHeaders.get("cookie")} />}
           {manageProducts && <ManagedProducts role={role} cookie={requestHeaders.get("cookie")} filters={filters} />}
           {productId && editProduct && <EditProduct cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
@@ -152,7 +157,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           {sellerReport === "sales" && <SellerSales cookie={requestHeaders.get("cookie")} page={numericPage} />}
           {sellerReport === "earnings" && <SellerEarnings cookie={requestHeaders.get("cookie")} page={numericPage} />}
           {sellerReviews && <SellerReviews cookie={requestHeaders.get("cookie")} filters={sellerReviewFilters} page={reviewPage} />}
-          {!overview && !profile && !sellerApplications && !manageUsers && !userId && !manageOrders && !adminOrderId && !managePayments && !paymentKey && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && !sellerReport && !sellerReviews && (
+          {!overview && !profile && !sellerApplications && !manageUsers && !userId && !manageOrders && !adminOrderId && !managePayments && !paymentKey && !manageReviews && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && !sellerReport && !sellerReviews && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>
               <Link className="dashboard-message-link" href={dashboardHref(role)}>Back to overview</Link>
