@@ -1,0 +1,60 @@
+.recommendations-page {
+  padding-block: clamp(1.5rem, 4vw, 3rem) 4rem;
+}
+
+.recommendations-page h1 {
+  max-width: 17ch;
+  margin: 0.65rem 0;
+  font: 800 clamp(2rem, 5vw, 4rem) / 1.05 var(--display-font);
+  letter-spacing: -0.04em;
+}
+
+.recommendations-page > p, .recommendation-results > p {
+  color: var(--muted);
+}
+
+.recommendation-form {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 45rem;
+  margin-top: 1.4rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+}
+
+.recommendation-form label {
+  font-weight: 700;
+}
+
+.recommendation-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  font: inherit;
+  resize: vertical;
+}
+
+.recommendation-form button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: start;
+  padding: 0.6rem 0.95rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--violet);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.recommendation-form button:disabled { opacity: 0.75; cursor: wait; }
+.recommendation-results { margin-top: 1.4rem; }
+.recommendation-results > p a { color: var(--violet); text-decoration: underline; }
+.recommendation-spinner { animation: recommendation-spin 0.9s linear infinite; }
+@keyframes recommendation-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .recommendation-spinner { animation: none; } }

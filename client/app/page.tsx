@@ -16,6 +16,7 @@ export default function Home() {
         <Link className="browse-link" href="/explore">
           Explore all products <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
         </Link>
+        <Link className="browse-link" href="/recommendations">Get AI recommendations <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </div>
       <HeroArt />
     </section>

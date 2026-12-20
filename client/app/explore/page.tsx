@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Form from "next/form";
+import Link from "next/link";
 import { Suspense } from "react";
 import { ProductSearchFields } from "../../components/product-search";
 import { exploreHref, readCatalogQuery } from "./catalog";
@@ -16,6 +17,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
 
   return (
     <section className="catalog frame" aria-labelledby="catalog-heading">
+      <Link className="browse-link" href="/recommendations">Get AI recommendations</Link>
       <Form action="/explore" key={key} aria-label="Search and filter products">
         <div className="catalog-heading">
           <h1 id="catalog-heading">Explore products</h1>
