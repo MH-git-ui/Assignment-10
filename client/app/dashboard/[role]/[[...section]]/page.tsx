@@ -19,6 +19,8 @@ import { readProductFilters } from "../../../../lib/product-management";
 import { MyPurchases, PurchaseDetails, purchasesHref } from "../../purchases/my-purchases";
 import { MyReviews, ReviewEditor } from "../../reviews/my-reviews";
 import { myReviewsHref, readReviewPage } from "../../../../lib/product-reviews";
+import { SellerEarnings, SellerSales } from "../../seller-reports/reports";
+import { sellerReportHref } from "../../../../lib/seller-reports";
 
 type DashboardProps = {
   params: Promise<{ role: string; section?: string[] }>;
@@ -37,7 +39,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const reviewProductId = role === "buyer" && section?.length === 2 && section[0] === "reviews" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
   const purchases = role === "buyer" && path === "purchases";
   const myReviews = role === "buyer" && path === "reviews";
-  const purchasePage = typeof page === "string" && /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1;
+  const sellerReport = role === "seller" && (path === "sales" || path === "earnings") ? path : undefined;
+  const numericPage = typeof page === "string" && /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1;
   const reviewPage = readReviewPage(page);
   const current = sections.find((item) => item.path === (productId ? "products" : orderId ? "purchases" : reviewProductId ? "reviews" : path));
   if (!current) notFound();
@@ -45,8 +48,9 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const session = await getAccount(requestHeaders.get("cookie"), role);
   if (session.status === "guest") {
     if (orderId || reviewProductId) redirect(loginHref(dashboardHref(role, path)));
-    if (purchases) redirect(loginHref(purchasesHref(purchasePage)));
+    if (purchases) redirect(loginHref(purchasesHref(numericPage)));
     if (myReviews) redirect(loginHref(myReviewsHref(reviewPage)));
+    if (sellerReport) redirect(loginHref(sellerReportHref(sellerReport, numericPage)));
     redirect("/login");
   }
   if (session.status === "forbidden") redirect("/unauthorized");
@@ -114,11 +118,13 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           {manageProducts && <ManagedProducts role={role} cookie={requestHeaders.get("cookie")} filters={filters} />}
           {productId && editProduct && <EditProduct cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
           {productId && !editProduct && role !== "buyer" && <ManagedProductDetails role={role} cookie={requestHeaders.get("cookie")} filters={filters} id={productId} />}
-          {purchases && <MyPurchases cookie={requestHeaders.get("cookie")} page={purchasePage} />}
+          {purchases && <MyPurchases cookie={requestHeaders.get("cookie")} page={numericPage} />}
           {orderId && <PurchaseDetails cookie={requestHeaders.get("cookie")} id={orderId} />}
           {myReviews && <MyReviews cookie={requestHeaders.get("cookie")} page={reviewPage} />}
           {reviewProductId && <ReviewEditor cookie={requestHeaders.get("cookie")} productId={reviewProductId} />}
-          {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && (
+          {sellerReport === "sales" && <SellerSales cookie={requestHeaders.get("cookie")} page={numericPage} />}
+          {sellerReport === "earnings" && <SellerEarnings cookie={requestHeaders.get("cookie")} page={numericPage} />}
+          {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && !sellerReport && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>
               <Link className="dashboard-message-link" href={dashboardHref(role)}>Back to overview</Link>
