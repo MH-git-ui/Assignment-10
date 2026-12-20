@@ -1,0 +1,24 @@
+.seller-review-filters {
+  grid-template-columns: minmax(13rem, 22rem) minmax(8rem, 10rem) minmax(0, 1fr);
+  align-items: end;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  background: white;
+}
+
+.seller-review-filters label { min-width: 0; font-size: 0.88rem; }
+.seller-review-filters select { width: 100%; min-width: 0; }
+.seller-review-filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+.seller-review-count { color: var(--muted); font-size: 0.88rem; margin: 0; }
+.seller-review-status { color: var(--muted); font-size: 0.8rem; }
+.seller-review-card h2 { font: 760 1.15rem / 1.2 var(--display-font); letter-spacing: -0.02em; }
+
+@media (max-width: 1100px) {
+  .seller-review-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 0.6fr); }
+  .seller-review-filter-actions { grid-column: 1 / -1; }
+}
+
+@media (max-width: 490px) {
+  .seller-review-filters { grid-template-columns: minmax(0, 1fr); }
+}

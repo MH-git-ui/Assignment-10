@@ -20,15 +20,16 @@ import { MyPurchases, PurchaseDetails, purchasesHref } from "../../purchases/my-
 import { MyReviews, ReviewEditor } from "../../reviews/my-reviews";
 import { myReviewsHref, readReviewPage } from "../../../../lib/product-reviews";
 import { SellerEarnings, SellerSales } from "../../seller-reports/reports";
-import { sellerReportHref } from "../../../../lib/seller-reports";
+import { SellerReviews } from "../../reviews/seller-reviews";
+import { readSellerReviewFilters, sellerReportHref, sellerReviewsHref } from "../../../../lib/seller-reports";
 
 type DashboardProps = {
   params: Promise<{ role: string; section?: string[] }>;
-  searchParams: Promise<{ welcome?: string; status?: string; page?: string; q?: string }>;
+  searchParams: Promise<{ welcome?: string; status?: string; page?: string; q?: string; product?: string; rating?: string }>;
 };
 
 export default async function RoleDashboard({ params, searchParams }: DashboardProps) {
-  const [{ role, section }, { welcome, status, page, q }, requestHeaders] = await Promise.all([params, searchParams, headers()]);
+  const [{ role, section }, { welcome, status, page, q, product, rating }, requestHeaders] = await Promise.all([params, searchParams, headers()]);
   if (!isRole(role)) notFound();
 
   const path = section?.join("/") || "";
@@ -39,9 +40,11 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const reviewProductId = role === "buyer" && section?.length === 2 && section[0] === "reviews" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
   const purchases = role === "buyer" && path === "purchases";
   const myReviews = role === "buyer" && path === "reviews";
+  const sellerReviews = role === "seller" && path === "reviews";
   const sellerReport = role === "seller" && (path === "sales" || path === "earnings") ? path : undefined;
   const numericPage = typeof page === "string" && /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1;
   const reviewPage = readReviewPage(page);
+  const sellerReviewFilters = readSellerReviewFilters(product, rating);
   const current = sections.find((item) => item.path === (productId ? "products" : orderId ? "purchases" : reviewProductId ? "reviews" : path));
   if (!current) notFound();
 
@@ -50,6 +53,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
     if (orderId || reviewProductId) redirect(loginHref(dashboardHref(role, path)));
     if (purchases) redirect(loginHref(purchasesHref(numericPage)));
     if (myReviews) redirect(loginHref(myReviewsHref(reviewPage)));
+    if (sellerReviews) redirect(loginHref(sellerReviewsHref(sellerReviewFilters, reviewPage)));
     if (sellerReport) redirect(loginHref(sellerReportHref(sellerReport, numericPage)));
     redirect("/login");
   }
@@ -124,7 +128,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           {reviewProductId && <ReviewEditor cookie={requestHeaders.get("cookie")} productId={reviewProductId} />}
           {sellerReport === "sales" && <SellerSales cookie={requestHeaders.get("cookie")} page={numericPage} />}
           {sellerReport === "earnings" && <SellerEarnings cookie={requestHeaders.get("cookie")} page={numericPage} />}
-          {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && !sellerReport && (
+          {sellerReviews && <SellerReviews cookie={requestHeaders.get("cookie")} filters={sellerReviewFilters} page={reviewPage} />}
+          {!overview && !profile && !sellerApplications && !addProduct && !manageProducts && !productId && !purchases && !orderId && !myReviews && !reviewProductId && !sellerReport && !sellerReviews && (
             <div className="dashboard-panel dashboard-pending">
               <p>{current.label} will be available when this feature is built.</p>
               <Link className="dashboard-message-link" href={dashboardHref(role)}>Back to overview</Link>
