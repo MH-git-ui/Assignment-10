@@ -19,7 +19,7 @@ export type CheckoutTotals = { subtotalInMinorUnits: number; discountInMinorUnit
 export type CheckoutQuote = { items: CheckoutItem[]; totals: CheckoutTotals | null; currency: string; quote: string | null };
 export type CheckoutOrder = {
   id: string;
-  items: Omit<Extract<CheckoutItem, { unavailableReason: null }>, "unavailableReason">[];
+  items: (Omit<Extract<CheckoutItem, { unavailableReason: null }>, "unavailableReason"> & { fileType?: string; fileSizeBytes?: number })[];
   totals: CheckoutTotals;
   currency: string;
   status: string;
@@ -70,6 +70,10 @@ export function readCheckout(cookie: string | null, productId?: string) {
 
 export function readCheckoutOrder(cookie: string | null, id: string) {
   return buyerRequest<{ order: CheckoutOrder }>(`/checkout/orders/${encodeURIComponent(id)}`, cookie);
+}
+
+export function readPurchases(cookie: string | null, page: number) {
+  return buyerRequest<{ orders: CheckoutOrder[]; page: number; hasNext: boolean }>(`/purchases?page=${page}`, cookie);
 }
 
 export function addToCart(cookie: string | null, origin: string | null, id: string) {

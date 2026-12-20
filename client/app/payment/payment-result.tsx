@@ -76,7 +76,7 @@ export async function PaymentResultPage({ page, searchParams }: { page: StatusPa
           <CheckoutItems items={saved.items.map((item) => ({ ...item, unavailableReason: null }))} currency={saved.currency} />
         </section>
         <OrderSummary totals={saved.totals} currency={saved.currency}>
-          {paid ? <Link className="checkout-primary" href="/explore">Continue shopping</Link> : pending ? <a className="checkout-primary" href={destination}>Check payment status</a> : <Link className="checkout-primary" href={`/checkout?order=${saved.id}`}>Return to checkout</Link>}
+          {paid ? <Link className="checkout-primary" href={`/dashboard/buyer/purchases/${saved.id}`}>View order and downloads</Link> : pending ? <a className="checkout-primary" href={destination}>Check payment status</a> : <Link className="checkout-primary" href={`/checkout?order=${saved.id}`}>Return to checkout</Link>}
           {!paid && <Link className="checkout-secondary" href="/cart">Return to cart</Link>}
         </OrderSummary>
       </div>
