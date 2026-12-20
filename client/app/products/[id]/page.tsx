@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchProduct } from "../../../lib/catalog-api";
 import { createPriceFormatter } from "../../../lib/catalog-price";
+import { storeHref } from "../../../lib/seller-profile";
 import { categoryLabel, exploreHref, readCatalogQuery } from "../../explore/catalog";
 import type { SearchParams } from "../../explore/catalog";
 import { ProductGallery } from "./product-gallery";
@@ -55,6 +56,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const formatPrice = createPriceFormatter();
   const discounted = product.effectivePriceInMinorUnits < product.priceInMinorUnits;
   const updatedAt = product.updatedAt ? new Date(product.updatedAt) : null;
+  const sellerHref = /^[a-f\d]{24}$/i.test(product.seller.id) ? storeHref(product.seller.id) : undefined;
 
   return (
     <article className="product-detail frame" aria-labelledby="product-heading">
@@ -66,7 +68,9 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
             <Link className="product-category" href={exploreHref({ category: product.category })}>{categoryLabel(product.category)}</Link>
             <h1 id="product-heading">{product.name}</h1>
             <div className="product-byline">
-              <span>by <strong>{product.seller.displayName}</strong></span>
+              <span>by {sellerHref
+                ? <Link className="product-store-link" href={sellerHref}>{product.seller.displayName}</Link>
+                : <strong>{product.seller.displayName}</strong>}</span>
               <span className="product-rating">
                 <Star size={17} aria-hidden="true" fill={product.ratingCount ? "currentColor" : "none"} />
                 {product.ratingCount ? `${product.averageRating.toFixed(1)} / 5 (${product.ratingCount} ${product.ratingCount === 1 ? "rating" : "ratings"})` : "No ratings yet"}

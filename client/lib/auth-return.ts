@@ -8,7 +8,7 @@ const paymentReturn = /^\/payment\/(?:success|failed|cancelled)\?order=[a-f\d]{2
 
 export function readAuthReturnTo(value: unknown) {
   if (typeof value !== "string") return undefined;
-  if (["/become-a-seller", "/cart", "/checkout"].includes(value) || productPath.test(value) || checkoutSelection.test(value) || paymentReturn.test(value) || purchasesPath.test(value) || reviewsPath.test(value) || sellerReportPath.test(value) || sellerReviewPath.test(value)) return value;
+  if (["/become-a-seller", "/cart", "/checkout", "/dashboard/seller/profile"].includes(value) || productPath.test(value) || checkoutSelection.test(value) || paymentReturn.test(value) || purchasesPath.test(value) || reviewsPath.test(value) || sellerReportPath.test(value) || sellerReviewPath.test(value)) return value;
   return undefined;
 }
 

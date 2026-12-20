@@ -1,0 +1,137 @@
+.seller-profile-panel {
+  overflow-wrap: anywhere;
+}
+
+.seller-profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.seller-profile-summary h2 {
+  margin-bottom: 0;
+}
+
+.seller-profile-photo {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #f1ecfc;
+  color: var(--violet);
+}
+
+.seller-profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.seller-profile-form,
+.seller-profile-form fieldset,
+.seller-profile-fields {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.seller-profile-form {
+  gap: 1.3rem;
+}
+
+.seller-profile-form fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.9rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.seller-profile-form legend {
+  padding: 0 0.65rem 0 0;
+  font-weight: 760;
+}
+
+.seller-profile-form label,
+.seller-profile-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.seller-profile-form input:not([type="hidden"]),
+.seller-profile-form textarea {
+  min-width: 0;
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 450;
+}
+
+.seller-profile-form input[readonly] {
+  background: #f8f6fb;
+  color: var(--muted);
+}
+
+.seller-profile-form textarea {
+  resize: vertical;
+}
+
+.seller-profile-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.seller-profile-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.95rem;
+}
+
+.seller-profile-submit button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--violet);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.seller-profile-submit button:hover:not(:disabled) {
+  background: var(--violet-hover);
+}
+
+.seller-profile-submit button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.seller-profile-submit p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.seller-profile-error {
+  color: #a12639;
+}
+
+@media (min-width: 40rem) {
+  .seller-profile-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

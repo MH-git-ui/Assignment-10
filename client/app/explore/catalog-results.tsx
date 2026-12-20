@@ -28,10 +28,12 @@ export function CatalogLoading({ sort }: { sort?: string }) {
   );
 }
 
-function ProductCard({ product, formatPrice, query }: {
+export function ProductCard({ product, formatPrice, query, heading: Heading = "h2", showCreator = true }: {
   product: CatalogProduct;
   formatPrice: (minorUnits: number) => string;
-  query: CatalogQuery;
+  query?: CatalogQuery;
+  heading?: "h2" | "h3";
+  showCreator?: boolean;
 }) {
   const discounted = product.effectivePriceInMinorUnits < product.priceInMinorUnits;
   return (
@@ -39,8 +41,8 @@ function ProductCard({ product, formatPrice, query }: {
       <ProductThumbnail key={product.thumbnailUrl} src={product.thumbnailUrl} name={product.name} />
       <div className="catalog-card-body">
         <p className="catalog-card-type">{categoryLabel(product.category)} <span>{product.fileType.toUpperCase()}</span></p>
-        <h2>{product.name}</h2>
-        <p className="catalog-creator">by {product.seller.displayName}</p>
+        <Heading>{product.name}</Heading>
+        {showCreator && <p className="catalog-creator">by {product.seller.displayName}</p>}
         <div className="catalog-card-footer">
           <p className="catalog-price">
             <strong>{product.effectivePriceInMinorUnits === 0 ? "Free" : formatPrice(product.effectivePriceInMinorUnits)}</strong>

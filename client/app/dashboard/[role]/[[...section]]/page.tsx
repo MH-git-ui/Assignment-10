@@ -21,6 +21,8 @@ import { MyReviews, ReviewEditor } from "../../reviews/my-reviews";
 import { myReviewsHref, readReviewPage } from "../../../../lib/product-reviews";
 import { SellerEarnings, SellerSales } from "../../seller-reports/reports";
 import { SellerReviews } from "../../reviews/seller-reviews";
+import { SellerProfilePanel } from "../../seller-profile/seller-profile";
+import { sellerProfilePath } from "../../../../lib/seller-profile";
 import { readSellerReviewFilters, sellerReportHref, sellerReviewsHref } from "../../../../lib/seller-reports";
 
 type DashboardProps = {
@@ -40,6 +42,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
   const reviewProductId = role === "buyer" && section?.length === 2 && section[0] === "reviews" && /^[a-f\d]{24}$/i.test(section[1]) ? section[1] : undefined;
   const purchases = role === "buyer" && path === "purchases";
   const myReviews = role === "buyer" && path === "reviews";
+  const sellerProfile = role === "seller" && path === "profile";
   const sellerReviews = role === "seller" && path === "reviews";
   const sellerReport = role === "seller" && (path === "sales" || path === "earnings") ? path : undefined;
   const numericPage = typeof page === "string" && /^[1-9]\d{0,5}$/.test(page) ? Number(page) : 1;
@@ -55,6 +58,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
     if (myReviews) redirect(loginHref(myReviewsHref(reviewPage)));
     if (sellerReviews) redirect(loginHref(sellerReviewsHref(sellerReviewFilters, reviewPage)));
     if (sellerReport) redirect(loginHref(sellerReportHref(sellerReport, numericPage)));
+    if (sellerProfile) redirect(loginHref(sellerProfilePath));
     redirect("/login");
   }
   if (session.status === "forbidden") redirect("/unauthorized");
@@ -111,7 +115,8 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
               </>}
             </>
           )}
-          {profile && (
+          {sellerProfile && <SellerProfilePanel cookie={requestHeaders.get("cookie")} accountEmail={user.email} />}
+          {profile && !sellerProfile && (
             <section className="dashboard-panel" aria-label="Account information">
               <AccountAvatar user={user} />
               <AccountDetails user={user} />

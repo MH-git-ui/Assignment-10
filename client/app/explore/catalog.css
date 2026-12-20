@@ -197,7 +197,7 @@
   padding: 0.85rem 0.95rem 0.9rem;
 }
 
-.catalog-card-body h2 {
+.catalog-card-body :is(h2, h3) {
   margin: 0.22rem 0 0.15rem;
   font: 760 1.22rem / 1.16 var(--display-font);
   letter-spacing: -0.025em;

@@ -71,6 +71,13 @@
   font-weight: 680;
 }
 
+.product-store-link {
+  color: var(--violet);
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+
 .product-rating {
   gap: 0.32rem;
 }
