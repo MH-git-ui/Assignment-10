@@ -1,0 +1,143 @@
+.admin-overview {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.admin-overview-metrics, .admin-overview-charts {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.admin-overview-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-overview-charts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+}
+
+.admin-overview-card, .admin-overview-chart {
+  min-width: 0;
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: white;
+}
+
+.admin-overview-card dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.admin-overview-card dt svg {
+  flex: none;
+  color: var(--violet);
+}
+
+.admin-overview-card dd {
+  margin: 0.45rem 0 0;
+  font: 780 clamp(1.45rem, 2.8vw, 2.05rem) / 1.15 var(--display-font);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.admin-overview-card dd small {
+  color: var(--muted);
+  font: 650 0.8rem / 1.3 var(--display-font);
+}
+
+.admin-overview-revenue {
+  grid-column: span 2;
+  background: #f4effa;
+}
+
+.admin-overview-approvals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.admin-overview-approvals a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: white;
+  color: var(--violet);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.admin-overview-approvals a:hover {
+  text-decoration: underline;
+}
+
+.admin-overview-approvals strong {
+  padding: 0.15rem 0.45rem;
+  border-radius: 1rem;
+  background: #f0e9f8;
+}
+
+.admin-overview-chart h2 {
+  margin: 0;
+  font: 760 1.3rem / 1.2 var(--display-font);
+  letter-spacing: -0.024em;
+}
+
+.admin-overview-chart p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.admin-overview-chart .admin-overview-empty {
+  margin-top: 0.9rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.45rem;
+  background: #f4effa;
+}
+
+.admin-overview-bars {
+  display: grid;
+  gap: 0.72rem;
+  margin: 1.05rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-overview-bars li div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.admin-overview-bars li strong {
+  text-align: right;
+}
+
+.admin-overview-track, .admin-overview-track span {
+  display: block;
+  height: 0.48rem;
+  border-radius: 1rem;
+}
+
+.admin-overview-track { background: #efe9f5; }
+.admin-overview-track span { background: var(--violet); }
+
+@media (min-width: 70rem) {
+  .admin-overview-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

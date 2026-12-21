@@ -15,6 +15,7 @@ import { AdminUserDetails, AdminUsers } from "../../admin-users/admin-users";
 import { AdminOrderDetails, AdminOrders } from "../../admin-orders/admin-orders";
 import { AdminPaymentDetails, AdminPayments } from "../../admin-payments/admin-payments";
 import { AdminReviews } from "../../admin-reviews/admin-reviews";
+import { AdminOverview } from "../../admin-overview/overview";
 import { readUserFilters } from "../../../../lib/admin-users";
 import { readAdminOrderFilters } from "../../../../lib/admin-orders";
 import { readAdminPaymentFilters, readPaymentPath } from "../../../../lib/admin-payments";
@@ -116,9 +117,10 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
         </div>
         <div className="dashboard-content">
           {welcome === "1" && overview && <RegistrationNotice />}
-          <h1 id="dashboard-heading">{overview ? `Welcome, ${user.name}` : productId ? (editProduct ? "Edit product" : "Product details") : orderId || adminOrderId ? "Order details" : userId ? "User details" : paymentKey ? "Payment validation" : reviewProductId ? "Product review" : current.label}</h1>
+          <h1 id="dashboard-heading">{overview && role !== "admin" ? `Welcome, ${user.name}` : productId ? (editProduct ? "Edit product" : "Product details") : orderId || adminOrderId ? "Order details" : userId ? "User details" : paymentKey ? "Payment validation" : reviewProductId ? "Product review" : current.label}</h1>
           {overview && (
             <>
+              {role === "admin" && <AdminOverview cookie={requestHeaders.get("cookie")} />}
               <section className="dashboard-panel" aria-labelledby="dashboard-account-heading">
                 <h2 id="dashboard-account-heading">Your account</h2>
                 <AccountDetails user={user} />
