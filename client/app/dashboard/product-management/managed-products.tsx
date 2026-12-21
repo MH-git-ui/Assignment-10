@@ -31,7 +31,7 @@ export async function ManagedProducts({ role, cookie, filters }: { role: Managem
           <input type="hidden" name="status" value={filters.status} />
           <Search size={18} aria-hidden="true" />
           <label className="sr-only" htmlFor="managed-products-search">Search managed products</label>
-          <input id="managed-products-search" name="q" type="search" maxLength={120} defaultValue={filters.q} placeholder="Search products" />
+          <input id="managed-products-search" name="q" type="search" maxLength={120} defaultValue={filters.q} placeholder="Search products or categories" />
           <button type="submit" className="management-primary">Search</button>
         </Form>
         {role === "seller" && <Link className="management-primary" href="/dashboard/seller/products/add">Add product</Link>}

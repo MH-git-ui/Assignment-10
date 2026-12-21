@@ -14,7 +14,7 @@ export function ProductSearchFields({ initialQuery = "" }: { initialQuery?: stri
         type="search"
         maxLength={SEARCH_QUERY_LIMIT}
         defaultValue={initialQuery}
-        placeholder="Search products"
+        placeholder="Search products or categories"
         autoComplete="off"
       />
       <button type="submit">Search</button>
