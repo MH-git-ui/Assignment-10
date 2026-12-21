@@ -18,7 +18,7 @@ export function ProductCard({ product, formatPrice, query, heading: Heading = "h
     <article className="catalog-card">
       <ProductThumbnail key={product.thumbnailUrl} src={product.thumbnailUrl} name={product.name} />
       <div className="catalog-card-body">
-        <p className="catalog-card-type">{categoryLabel(product.category)} <span>{product.fileType.toUpperCase()}</span></p>
+        <p className="catalog-card-type">{product.categoryName ?? categoryLabel(product.category)} <span>{product.fileType.toUpperCase()}</span></p>
         <Heading>{product.name}</Heading>
         {showCreator && <p className="catalog-creator">by {product.seller.displayName}</p>}
         <div className="catalog-card-footer">

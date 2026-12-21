@@ -65,7 +65,7 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
       <div className="product-layout">
         <div className="product-sidebar">
           <header className="product-overview">
-            <Link className="product-category" href={exploreHref({ category: product.category })}>{categoryLabel(product.category)}</Link>
+            <Link className="product-category" href={exploreHref({ category: product.category })}>{product.categoryName ?? categoryLabel(product.category)}</Link>
             <h1 id="product-heading">{product.name}</h1>
             <div className="product-byline">
               <span>by {sellerHref

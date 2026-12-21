@@ -5,6 +5,7 @@ export type CatalogProduct = {
   id: string;
   name: string;
   category: string;
+  categoryName?: string | null;
   thumbnailUrl?: string;
   priceInMinorUnits: number;
   discountPriceInMinorUnits: number | null;
