@@ -1,0 +1,57 @@
+.dashboard-chart {
+  min-width: 0;
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: white;
+}
+
+.dashboard-chart h2 {
+  margin: 0;
+  font: 760 1.3rem / 1.2 var(--display-font);
+  letter-spacing: -0.024em;
+}
+
+.dashboard-chart p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.dashboard-chart .dashboard-empty {
+  margin-top: 0.9rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.45rem;
+  background: #f4effa;
+}
+
+.dashboard-bars {
+  display: grid;
+  gap: 0.72rem;
+  margin: 1.05rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-bars li div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-bars li strong {
+  text-align: right;
+}
+
+.dashboard-track, .dashboard-track span {
+  display: block;
+  height: 0.48rem;
+  border-radius: 1rem;
+}
+
+.dashboard-track { background: #efe9f5; }
+.dashboard-track span { background: var(--violet); }

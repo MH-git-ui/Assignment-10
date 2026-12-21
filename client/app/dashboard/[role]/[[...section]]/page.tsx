@@ -29,6 +29,7 @@ import { MyPurchases, PurchaseDetails, purchasesHref } from "../../purchases/my-
 import { MyReviews, ReviewEditor } from "../../reviews/my-reviews";
 import { myReviewsHref, readReviewPage } from "../../../../lib/product-reviews";
 import { SellerEarnings, SellerSales } from "../../seller-reports/reports";
+import { SellerOverview } from "../../seller-reports/overview";
 import { SellerReviews } from "../../reviews/seller-reviews";
 import { SellerProfilePanel } from "../../seller-profile/seller-profile";
 import { sellerProfilePath } from "../../../../lib/seller-profile";
@@ -121,6 +122,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
           {overview && (
             <>
               {role === "admin" && <AdminOverview cookie={requestHeaders.get("cookie")} />}
+              {role === "seller" && <SellerOverview cookie={requestHeaders.get("cookie")} />}
               <section className="dashboard-panel" aria-labelledby="dashboard-account-heading">
                 <h2 id="dashboard-account-heading">Your account</h2>
                 <AccountDetails user={user} />

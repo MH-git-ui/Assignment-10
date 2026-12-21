@@ -5,6 +5,7 @@ import { loginHref } from "../../../lib/auth-return";
 import { authCookies } from "../../../lib/auth-server";
 import { createPriceFormatter } from "../../../lib/catalog-price";
 import { serverApiUrl } from "../../../lib/server-api";
+import { BarChart } from "../bar-chart";
 import "./overview.css";
 
 type Overview = {
@@ -40,36 +41,6 @@ async function fetchOverview(cookie: string | null) {
   } catch {
     return { status: 503 };
   }
-}
-
-function BarChart({ id, title, description, rows, empty, format }: {
-  id: string;
-  title: string;
-  description: string;
-  rows: { label: string; value: number }[];
-  empty: string;
-  format: (value: number) => string;
-}) {
-  const max = rows.reduce((largest, row) => Math.max(largest, row.value), 0);
-  return (
-    <section className="admin-overview-chart" aria-labelledby={id}>
-      <h2 id={id}>{title}</h2>
-      <p>{description}</p>
-      {max === 0 && <p className="admin-overview-empty">{empty}</p>}
-      {rows.length > 0 && (
-        <ul className="admin-overview-bars">
-          {rows.map(({ label, value }) => (
-            <li key={label}>
-              <div><span>{label}</span><strong>{format(value)}</strong></div>
-              <span className="admin-overview-track" aria-hidden="true">
-                <span style={{ width: `${max > 0 ? 100 * value / max : 0}%` }} />
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
 }
 
 export async function AdminOverview({ cookie }: { cookie: string | null }) {

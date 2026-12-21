@@ -10,6 +10,14 @@ type Earnings = ReportAmounts & { currency: string; unitsSold: number };
 type History = Earnings & { month: string };
 type ReportPage = { page: number; hasNext: boolean; commissionPercent: number };
 type ReportResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
+type SellerOverview = {
+  products: { total: number; approved: number; pending: number; rejected: number; averageRating: number | null };
+  totalSales: number;
+  monthlySales: { month: string; unitsSold: number }[];
+  earnings: { currency: string; netInMinorUnits: number; monthly: { month: string; netInMinorUnits: number }[] }[];
+  bestSellers: { productId: string; name: string; unitsSold: number }[];
+  commissionPercent: number;
+};
 type ReviewProductOption = { productId: string; name: string; status: string };
 type SellerReviewPage = {
   products: ReviewProductOption[];
@@ -23,7 +31,7 @@ export function sellerReportHref(report: SellerReport, page: number) {
   return dashboardHref("seller", report) + (page > 1 ? `?page=${page}` : "");
 }
 
-async function readSellerReport<T>(report: SellerReport | "reviews", search: URLSearchParams, cookieHeader: string | null): Promise<ReportResult<T>> {
+async function readSellerReport<T>(report: SellerReport | "overview" | "reviews", search: URLSearchParams, cookieHeader: string | null): Promise<ReportResult<T>> {
   const cookie = authCookies(cookieHeader);
   if (!cookie) return { ok: false, status: 401, error: "Sign in required." };
   const unavailable = { ok: false, status: 503, error: "Seller reports are temporarily unavailable." } as const;
@@ -38,6 +46,10 @@ async function readSellerReport<T>(report: SellerReport | "reviews", search: URL
   } catch {
     return unavailable;
   }
+}
+
+export function readSellerOverview(cookie: string | null) {
+  return readSellerReport<SellerOverview>("overview", new URLSearchParams(), cookie);
 }
 
 export function readSellerSales(cookie: string | null, page: number) {
