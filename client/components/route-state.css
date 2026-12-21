@@ -1,0 +1,73 @@
+.route-state {
+  display: grid;
+  place-items: center;
+  padding-block: clamp(3rem, 11vw, 8rem);
+}
+
+.route-state-panel {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  width: min(100%, 36rem);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, #f3edff, white 72%);
+}
+
+.route-state-panel h1 {
+  margin: 0;
+  font: 780 clamp(2rem, 5vw, 3.4rem) / 1.07 var(--display-font);
+  letter-spacing: -0.045em;
+}
+
+.route-state-panel p {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+}
+
+.route-state-icon {
+  display: grid;
+  width: 3.45rem;
+  height: 3.45rem;
+  place-items: center;
+  border-radius: 0.95rem;
+  background: #eae1ff;
+  color: var(--violet);
+}
+
+.route-state-icon-loading svg {
+  animation: route-state-spin 0.9s linear infinite;
+}
+
+.route-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+}
+
+.route-state-button, .route-state-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 670;
+}
+
+.route-state-button {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--violet);
+  color: white;
+  cursor: pointer;
+}
+
+.route-state-button:hover:not(:disabled) { background: var(--violet-hover); }
+.route-state-button:disabled { opacity: 0.7; cursor: wait; }
+.route-state-link { color: var(--violet); }
+.route-state-link:hover { text-decoration: underline; }
+
+@keyframes route-state-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .route-state-icon-loading svg { animation: none; } }
