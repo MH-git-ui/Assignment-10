@@ -16,17 +16,18 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const signIn = () => Response.redirect(new URL(loginHref(`/dashboard/buyer/purchases/${orderId}`), request.url), 303);
   const cookie = authCookies(request.headers.get("cookie"));
   if (!cookie) return signIn();
+  const headOnly = request.method === "HEAD";
 
   try {
     const upstream = await fetch(serverApiUrl(`/api/buyer/purchases/${orderId}/items/${productId}/download`), {
-      headers: { cookie }, cache: "no-store", redirect: "error",
+      method: headOnly ? "HEAD" : "GET", headers: { cookie }, cache: "no-store", redirect: "error",
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(120_000)]),
     });
     if (upstream.status === 401) return signIn();
     if (upstream.status === 403) return downloadError("This download is not available to your account. Check the order and payment status.", 403);
     if (upstream.status === 404) return downloadError("The purchased file is unavailable.", 404);
     const attachment = upstream.headers.get("Content-Disposition");
-    if (!upstream.ok || !upstream.body || !attachment?.startsWith("attachment;")) return downloadError("Downloads are temporarily unavailable. Try again from My Purchases.", 503);
+    if (!upstream.ok || (!headOnly && !upstream.body) || !attachment?.startsWith("attachment;")) return downloadError("Downloads are temporarily unavailable. Try again from My Purchases.", 503);
 
     const headers = new Headers({ ...responseHeaders, "Content-Disposition": attachment, "Content-Type": "application/octet-stream" });
     const size = upstream.headers.get("Content-Length");
@@ -36,3 +37,5 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return downloadError("Downloads are temporarily unavailable. Try again from My Purchases.", 503);
   }
 }
+
+export const HEAD = GET;

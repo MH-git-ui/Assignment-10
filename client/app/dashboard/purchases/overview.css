@@ -1,0 +1,131 @@
+.buyer-overview {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.buyer-overview-totals, .buyer-overview-activity {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.buyer-overview-totals {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.buyer-overview-activity {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  align-items: start;
+}
+
+.buyer-overview-totals > div, .buyer-overview-activity section {
+  min-width: 0;
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: white;
+}
+
+.buyer-overview-totals > .buyer-overview-spending {
+  background: #f4effa;
+}
+
+.buyer-overview-totals dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.buyer-overview-totals dt svg {
+  flex: none;
+  color: var(--violet);
+}
+
+.buyer-overview-totals dd {
+  margin: 0.45rem 0 0;
+  font: 780 clamp(1.4rem, 2.8vw, 2.05rem) / 1.15 var(--display-font);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.buyer-overview small {
+  color: var(--muted);
+  font: 650 0.8rem / 1.3 var(--display-font);
+}
+
+.buyer-overview-activity header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  min-height: 2.75rem;
+}
+
+.buyer-overview-activity h2 {
+  margin: 0;
+  font: 760 1.3rem / 1.2 var(--display-font);
+  letter-spacing: -0.024em;
+}
+
+.buyer-overview-activity p, .buyer-overview-activity time {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.buyer-overview-activity p {
+  margin: 0.55rem 0 0;
+}
+
+.buyer-overview-activity ul {
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.buyer-overview-activity li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.buyer-overview-activity li:last-child {
+  padding-bottom: 0;
+}
+
+.buyer-overview-activity li div {
+  display: grid;
+  flex: 1 1 10rem;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.buyer-overview-activity li a {
+  color: var(--violet);
+  font-weight: 650;
+}
+
+.buyer-overview-activity li a:hover {
+  text-decoration: underline;
+}
+
+.buyer-overview-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 70rem) {
+  .buyer-overview-totals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

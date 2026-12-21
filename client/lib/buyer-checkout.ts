@@ -76,6 +76,16 @@ export function readPurchases(cookie: string | null, page: number) {
   return buyerRequest<{ orders: CheckoutOrder[]; page: number; hasNext: boolean }>(`/purchases?page=${page}`, cookie);
 }
 
+type BuyerOverview = {
+  totals: { purchases: number; spending: { currency: string; amountInMinorUnits: number }[]; downloadable: number; reviews: number };
+  recentPurchases: { orderId: string; purchasedAt: string; currency: string; amountInMinorUnits: number; names: string[]; itemCount: number }[];
+  recentDownloads: { orderId: string; productId: string; name: string; downloadedAt: string }[];
+};
+
+export function readBuyerOverview(cookie: string | null) {
+  return buyerRequest<BuyerOverview>("/purchases/overview", cookie);
+}
+
 export function addToCart(cookie: string | null, origin: string | null, id: string) {
   return buyerRequest<{ added: boolean }>("/cart/items", cookie, { method: "POST", origin, body: { productId: id } });
 }

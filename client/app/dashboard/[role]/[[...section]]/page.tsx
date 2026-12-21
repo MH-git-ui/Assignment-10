@@ -26,6 +26,7 @@ import { ManagedProductDetails } from "../../product-management/managed-product-
 import { EditProduct } from "../../product-management/edit-product";
 import { readProductFilters } from "../../../../lib/product-management";
 import { MyPurchases, PurchaseDetails, purchasesHref } from "../../purchases/my-purchases";
+import { BuyerOverview } from "../../purchases/overview";
 import { MyReviews, ReviewEditor } from "../../reviews/my-reviews";
 import { myReviewsHref, readReviewPage } from "../../../../lib/product-reviews";
 import { SellerEarnings, SellerSales } from "../../seller-reports/reports";
@@ -123,6 +124,7 @@ export default async function RoleDashboard({ params, searchParams }: DashboardP
             <>
               {role === "admin" && <AdminOverview cookie={requestHeaders.get("cookie")} />}
               {role === "seller" && <SellerOverview cookie={requestHeaders.get("cookie")} />}
+              {role === "buyer" && <BuyerOverview cookie={requestHeaders.get("cookie")} />}
               <section className="dashboard-panel" aria-labelledby="dashboard-account-heading">
                 <h2 id="dashboard-account-heading">Your account</h2>
                 <AccountDetails user={user} />
