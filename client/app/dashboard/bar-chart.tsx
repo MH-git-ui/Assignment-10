@@ -4,7 +4,7 @@ export function BarChart({ id, title, description, rows, empty, format }: {
   id: string;
   title: string;
   description: string;
-  rows: { label: string; value: number }[];
+  rows: { key?: string; label: string; value: number }[];
   empty: string;
   format: (value: number) => string;
 }) {
@@ -16,8 +16,8 @@ export function BarChart({ id, title, description, rows, empty, format }: {
       {max === 0 && <p className="dashboard-empty">{empty}</p>}
       {rows.length > 0 && (
         <ul className="dashboard-bars">
-          {rows.map(({ label, value }) => (
-            <li key={label}>
+          {rows.map(({ key, label, value }) => (
+            <li key={key ?? label}>
               <div><span>{label}</span><strong>{format(value)}</strong></div>
               <span className="dashboard-track" aria-hidden="true">
                 <span style={{ width: `${max > 0 ? 100 * value / max : 0}%` }} />

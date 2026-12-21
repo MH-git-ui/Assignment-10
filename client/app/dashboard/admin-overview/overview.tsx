@@ -5,6 +5,7 @@ import { loginHref } from "../../../lib/auth-return";
 import { authCookies } from "../../../lib/auth-server";
 import { createPriceFormatter } from "../../../lib/catalog-price";
 import { serverApiUrl } from "../../../lib/server-api";
+import { categoryLabel } from "../../explore/catalog";
 import { BarChart } from "../bar-chart";
 import "./overview.css";
 
@@ -20,7 +21,7 @@ type Overview = {
     revenue: { currency: string; amountInMinorUnits: number; monthly: number[] }[];
   };
   monthly: { month: string; sales: number; registrations: number }[];
-  categories: { category: string; count: number }[];
+  categories: { category: string; categoryName?: string | null; count: number }[];
 };
 
 const overviewPath = "/dashboard/admin";
@@ -121,7 +122,11 @@ export async function AdminOverview({ cookie }: { cookie: string | null }) {
           id="admin-overview-categories"
           title="Products by category"
           description="Catalog products across all moderation statuses."
-          rows={categories.map(({ category, count }) => ({ label: category || "Uncategorized", value: count }))}
+          rows={categories.map(({ category, categoryName, count }) => ({
+            key: category,
+            label: categoryName ?? (category ? categoryLabel(category) : "Uncategorized"),
+            value: count,
+          }))}
           empty="No products in the catalog yet."
           format={number.format}
         />
