@@ -31,6 +31,22 @@ export function requestProducts(path = "/api/products", search?: URLSearchParams
   return fetch(url, { cache: "no-store", signal: AbortSignal.timeout(7_000) });
 }
 
+export type CatalogCategory = { slug: string; name: string };
+
+export async function fetchCatalogCategories(): Promise<CatalogCategory[] | null> {
+  try {
+    const response = await requestProducts("/api/products/categories");
+    if (!response.ok) return null;
+    const { categories } = await response.json();
+    if (!Array.isArray(categories) || !categories.every(
+      (category) => typeof category?.slug === "string" && typeof category.name === "string",
+    )) return null;
+    return categories;
+  } catch {
+    return null;
+  }
+}
+
 type ProductResult =
   | { status: "ok"; product: ProductDetails }
   | { status: "missing" }

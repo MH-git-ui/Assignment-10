@@ -9,7 +9,7 @@ type CatalogPage = {
   pagination: { page: number; pageSize: number; total: number; totalPages: number };
 };
 
-export const categories = ["Website templates", "UI kits", "Source code", "Graphics", "Illustrations", "E-books", "Presentation templates"];
+const legacyCategoryNames = ["Website templates", "UI kits", "Source code", "Graphics", "Illustrations", "E-books", "Presentation templates"];
 
 const queryKeys = ["q", "category", "fileType", "minPrice", "maxPrice", "minRating", "sort", "pageSize", "page"] as const;
 export type CatalogQuery = Partial<Record<(typeof queryKeys)[number], string>>;
@@ -33,7 +33,7 @@ export function readCatalogQuery(params: SearchParams): CatalogQuery {
 }
 
 export function categoryLabel(slug: string) {
-  return categories.find((item) => item.toLowerCase().replaceAll(" ", "-") === slug)
+  return legacyCategoryNames.find((item) => item.toLowerCase().replaceAll(" ", "-") === slug)
     ?? slug.replaceAll("-", " ").replace(/^./, (letter) => letter.toUpperCase());
 }
 

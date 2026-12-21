@@ -3,6 +3,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ProductSearchFields } from "../../components/product-search";
+import { fetchCatalogCategories } from "../../lib/catalog-api";
 import { exploreHref, readCatalogQuery } from "./catalog";
 import type { SearchParams } from "./catalog";
 import { CatalogFilters } from "./catalog-filters";
@@ -13,6 +14,7 @@ export const metadata: Metadata = { title: "Explore products" };
 
 export default async function ExplorePage({ searchParams }: { searchParams: Promise<SearchParams> }) {
   const query = readCatalogQuery(await searchParams);
+  const categories = await fetchCatalogCategories();
   const key = exploreHref(query);
 
   return (
@@ -27,7 +29,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         </div>
         {query.pageSize && <input type="hidden" name="pageSize" value={query.pageSize} />}
         <div className="catalog-layout">
-          <CatalogFilters query={query} />
+          <CatalogFilters query={query} categories={categories} />
           <section className="catalog-results" aria-label="Product results">
             <Suspense fallback={<CatalogLoading sort={query.sort} />}>
               <CatalogResults query={query} />

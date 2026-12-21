@@ -72,7 +72,7 @@
   min-width: 0;
 }
 
-.catalog-field input, .catalog-sort select {
+.catalog-field input, .catalog-field select, .catalog-sort select {
   width: 100%;
   min-width: 0;
   min-height: 2.65rem;
@@ -86,6 +86,12 @@
 
 .catalog-field input::placeholder {
   color: var(--muted);
+}
+
+.catalog-filter-note {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 450;
 }
 
 .catalog-prices {
@@ -370,7 +376,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .catalog-field input, .catalog-sort select {
+  .catalog-field input, .catalog-field select, .catalog-sort select {
     font-size: 1rem;
   }
 }
