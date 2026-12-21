@@ -24,6 +24,7 @@ export const dashboardSections: Record<Role, DashboardSection[]> = {
     { path: "users", label: "User management" },
     { path: "sellers", label: "Seller applications" },
     { path: "products", label: "Product management" },
+    { path: "categories", label: "Category management" },
     { path: "orders", label: "Order management" },
     { path: "payments", label: "Payment management" },
     { path: "reviews", label: "Review management" },

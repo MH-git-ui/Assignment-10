@@ -12,7 +12,7 @@ const paymentReturn = /^\/payment\/(?:success|failed|cancelled)\?order=[a-f\d]{2
 
 export function readAuthReturnTo(value: unknown) {
   if (typeof value !== "string") return undefined;
-  if (["/become-a-seller", "/cart", "/checkout", "/dashboard/buyer/profile", "/dashboard/seller/profile"].includes(value) || productPath.test(value) || checkoutSelection.test(value) || paymentReturn.test(value) || purchasesPath.test(value) || reviewsPath.test(value) || sellerReportPath.test(value) || sellerReviewPath.test(value) || adminUsersPath.test(value) || adminOrdersPath.test(value) || adminPaymentsPath.test(value) || adminReviewsPath.test(value)) return value;
+  if (["/become-a-seller", "/cart", "/checkout", "/dashboard/buyer/profile", "/dashboard/seller/profile", "/dashboard/admin/categories"].includes(value) || productPath.test(value) || checkoutSelection.test(value) || paymentReturn.test(value) || purchasesPath.test(value) || reviewsPath.test(value) || sellerReportPath.test(value) || sellerReviewPath.test(value) || adminUsersPath.test(value) || adminOrdersPath.test(value) || adminPaymentsPath.test(value) || adminReviewsPath.test(value)) return value;
   return undefined;
 }
 
