@@ -1,0 +1,85 @@
+.buyer-profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.buyer-profile-summary .account-avatar, .buyer-profile-summary h2 {
+  margin: 0;
+}
+
+.buyer-profile-summary .account-avatar {
+  flex: none;
+}
+
+.buyer-profile-form, .buyer-profile-form fieldset, .buyer-profile-fields {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.buyer-profile-form fieldset {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.buyer-profile-form label, .buyer-profile-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.buyer-profile-form input:not([type="hidden"]), .buyer-profile-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 450;
+}
+
+.buyer-profile-form input[readonly] {
+  background: #f8f6fb;
+  color: var(--muted);
+}
+
+.buyer-profile-form textarea {
+  resize: vertical;
+}
+
+.buyer-profile-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.95rem;
+}
+
+.buyer-profile-submit button {
+  min-height: 2.75rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.55rem;
+  background: var(--violet);
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.buyer-profile-submit button:hover:not(:disabled) { background: var(--violet-hover); }
+.buyer-profile-submit button:disabled { opacity: 0.65; cursor: default; }
+.buyer-profile-submit p { margin: 0; font-size: 0.88rem; }
+.buyer-profile-error { color: #a12639; }
+
+@media (min-width: 40rem) {
+  .buyer-profile-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
