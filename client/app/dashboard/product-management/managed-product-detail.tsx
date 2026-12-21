@@ -43,7 +43,7 @@ export async function ManagedProductDetails({ role, cookie, filters, id }: { rol
           <p>{product.shortDescription}</p>
           <dl className="management-details-list">
             <div><dt>Seller</dt><dd>{product.seller.displayName}</dd></div>
-            <div><dt>Category</dt><dd>{categoryLabel(product.category)}</dd></div>
+            <div><dt>Category</dt><dd>{product.categoryName ?? categoryLabel(product.category)}</dd></div>
             <div><dt>Regular price</dt><dd>{money(product.priceInMinorUnits)}</dd></div>
             {product.discountPriceInMinorUnits !== null && <div><dt>Discount price</dt><dd>{money(product.discountPriceInMinorUnits)}</dd></div>}
             <div><dt>File type</dt><dd>{product.fileType.toUpperCase()}</dd></div>

@@ -54,7 +54,7 @@ export async function ManagedProducts({ role, cookie, filters }: { role: Managem
               <tr key={product.id}>
                 <td className="management-product-cell"><div className="management-product-name"><div className="management-thumb"><ProductImage src={product.thumbnailUrl} alt="" /></div><strong>{product.name}</strong></div></td>
                 {admin && <td data-label="Seller">{product.seller.displayName}</td>}
-                <td data-label="Category">{categoryLabel(product.category)}</td>
+                <td data-label="Category">{product.categoryName ?? categoryLabel(product.category)}</td>
                 <td data-label="Price" className="management-price">{product.effectivePriceInMinorUnits === 0 ? "Free" : money(product.effectivePriceInMinorUnits)}{product.effectivePriceInMinorUnits < product.priceInMinorUnits && <del>{money(product.priceInMinorUnits)}</del>}</td>
                 {!admin && <><td data-label="Sales">{product.totalSales}</td><td data-label="Rating">{product.ratingCount ? product.averageRating.toFixed(1) : "—"}</td></>}
                 <td data-label="Status"><ManagedStatusBadge status={product.status} />{!admin && product.rejectionReason && <p className="management-reason-inline">{product.rejectionReason}</p>}</td>

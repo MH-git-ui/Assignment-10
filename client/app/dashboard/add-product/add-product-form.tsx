@@ -88,7 +88,16 @@ export function AddProductForm({ options, initialProduct, backHref }: { options:
         <legend>Product information</legend>
         <div className="add-product-fields two-cols">
           <label className="add-product-field">Product name<input name="name" minLength={2} maxLength={120} required defaultValue={initialProduct?.name} placeholder="e.g. Studio UI Kit" /></label>
-          <div className="add-product-field"><label htmlFor="product-category">Category</label><select id="product-category" name="category" required defaultValue={initialProduct?.category ?? ""}><option value="" disabled>Select an active category</option>{initialProduct && !options.categories.some(({ slug }) => slug === initialProduct.category) && <option disabled value={initialProduct.category}>{initialProduct.category} (inactive)</option>}{options.categories.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}</select></div>
+          <div className="add-product-field">
+            <label htmlFor="product-category">Category</label>
+            <select id="product-category" name="category" required defaultValue={initialProduct?.category ?? ""}>
+              <option value="" disabled>Select an active category</option>
+              {initialProduct && !options.categories.some(({ slug }) => slug === initialProduct.category) && (
+                <option disabled value={initialProduct.category}>{initialProduct.categoryName ?? initialProduct.category} (inactive)</option>
+              )}
+              {options.categories.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
+            </select>
+          </div>
           <label className="add-product-field wide">Short description<input name="shortDescription" minLength={10} maxLength={240} required defaultValue={initialProduct?.shortDescription} placeholder="A short introduction to the product" /></label>
           <label className="add-product-field wide">Full description<textarea name="description" minLength={20} maxLength={5000} rows={5} required defaultValue={initialProduct?.description} placeholder="Describe what's included, how it works and who it is for." /></label>
         </div>
