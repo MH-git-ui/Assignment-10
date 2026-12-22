@@ -1,0 +1,39 @@
+.information-page {
+  padding-block: clamp(3rem, 8vw, 7rem);
+  max-width: 59rem;
+}
+
+.information-page h1 {
+  margin: 0 0 1.2rem;
+  font: 800 clamp(2.35rem, 5vw, 4.65rem) / 1.04 var(--display-font);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.information-page h2 {
+  margin: 0 0 0.55rem;
+  font: 750 clamp(1.3rem, 2.4vw, 1.75rem) / 1.15 var(--display-font);
+}
+
+.information-page p {
+  margin: 0 0 0.8rem;
+  max-width: 66ch;
+  color: var(--muted);
+}
+
+.information-lead {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+}
+
+.information-page section {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.information-page a {
+  color: var(--violet);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
