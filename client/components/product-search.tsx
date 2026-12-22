@@ -1,5 +1,7 @@
 import Form from "next/form";
 import { Search } from "lucide-react";
+import { Button } from "./ui/button";
+import { Input } from "./ui/input";
 
 export const SEARCH_QUERY_LIMIT = 120;
 
@@ -8,7 +10,8 @@ export function ProductSearchFields({ initialQuery = "" }: { initialQuery?: stri
     <>
       <Search size={20} strokeWidth={1.8} aria-hidden="true" className="search-icon" />
       <label className="sr-only" htmlFor="product-search">Search products</label>
-      <input
+      <Input
+        unstyled
         id="product-search"
         name="q"
         type="search"
@@ -17,7 +20,7 @@ export function ProductSearchFields({ initialQuery = "" }: { initialQuery?: stri
         placeholder="Search products or categories"
         autoComplete="off"
       />
-      <button type="submit">Search</button>
+      <Button unstyled type="submit">Search</Button>
     </>
   );
 }

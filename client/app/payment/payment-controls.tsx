@@ -4,6 +4,7 @@ import { CreditCard } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 import type { FormEvent } from "react";
+import { Button } from "@/components/ui/button";
 import { cancelOrder, payOrder } from "./actions";
 
 export function PayOrder({ id, total, active }: { id: string; total: string; active: boolean }) {
@@ -12,7 +13,7 @@ export function PayOrder({ id, total, active }: { id: string; total: string; act
     <form className="checkout-confirm" action={action}>
       {state.error && <p className="checkout-feedback checkout-error" role="alert">{state.error}</p>}
       {state.activeOrderId && <Link className="checkout-secondary" href={`/checkout?order=${state.activeOrderId}`}>View payment in progress</Link>}
-      <button className="checkout-primary" type="submit" disabled={pending}><CreditCard size={19} aria-hidden="true" /> {pending ? "Opening Stripe…" : active ? "Resume payment" : `Pay ${total}`}</button>
+      <Button unstyled className="checkout-primary" type="submit" disabled={pending}><CreditCard size={19} aria-hidden="true" /> {pending ? "Opening Stripe…" : active ? "Resume payment" : `Pay ${total}`}</Button>
     </form>
   );
 }
@@ -25,7 +26,7 @@ export function CancelOrder({ id, attemptId }: { id: string; attemptId: string }
   return (
     <form className="checkout-confirm" action={action} onSubmit={confirmCancel}>
       {state.error && <p className="checkout-feedback checkout-error" role="alert">{state.error}</p>}
-      <button type="submit" className="checkout-secondary" disabled={pending}>{pending ? "Cancelling…" : "Cancel payment"}</button>
+      <Button unstyled type="submit" className="checkout-secondary" disabled={pending}>{pending ? "Cancelling…" : "Cancel payment"}</Button>
     </form>
   );
 }

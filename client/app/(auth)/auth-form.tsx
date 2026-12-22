@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { authClient } from "../../lib/auth-client";
 
 function errorMessage(error: { message?: string; status?: number }) {
@@ -73,32 +75,32 @@ export function AuthForm({ mode, googleEnabled, googleError, returnTo }: { mode:
     <>
       <h1>{registering ? "Create an account" : "Log in"}</h1>
       <form className="auth-form" method="post" onSubmit={submit} aria-busy={pending !== null}>
-        {registering && <label className="auth-field">Name<input name="name" autoComplete="name" required maxLength={80} /></label>}
-        <label className="auth-field">Email<input name="email" type="email" autoComplete="email" required /></label>
+        {registering && <label className="auth-field">Name<Input unstyled name="name" autoComplete="name" required maxLength={80} /></label>}
+        <label className="auth-field">Email<Input unstyled name="email" type="email" autoComplete="email" required /></label>
         {registering && (
           <label className="auth-field">
             Profile photo URL
-            <input name="image" type="url" autoComplete="url" placeholder="https://example.com/photo.jpg" required maxLength={2048} />
+            <Input unstyled name="image" type="url" autoComplete="url" placeholder="https://example.com/photo.jpg" required maxLength={2048} />
           </label>
         )}
         <div className="auth-field">
           <label htmlFor="auth-password">Password</label>
           <div className="auth-password">
-            <input id="auth-password" name="password" type={showPassword ? "text" : "password"} autoComplete={registering ? "new-password" : "current-password"} required minLength={registering ? 6 : undefined} maxLength={128} aria-describedby={registering ? "password-rules" : undefined} />
-            <button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}>
+            <Input unstyled id="auth-password" name="password" type={showPassword ? "text" : "password"} autoComplete={registering ? "new-password" : "current-password"} required minLength={registering ? 6 : undefined} maxLength={128} aria-describedby={registering ? "password-rules" : undefined} />
+            <Button unstyled type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword(!showPassword)}>
               {showPassword ? <EyeOff aria-hidden="true" size={19} /> : <Eye aria-hidden="true" size={19} />}
-            </button>
+            </Button>
           </div>
           {registering && <small id="password-rules">At least 6 characters, with uppercase and lowercase letters.</small>}
         </div>
         {error && <p className="auth-feedback" role="alert">{error}</p>}
-        <button className="auth-primary" type="submit" disabled={pending !== null}>
+        <Button unstyled className="auth-primary" type="submit" disabled={pending !== null}>
           {pending === "email" ? (registering ? "Creating account…" : "Logging in…") : (registering ? "Create account" : "Log in")}
-        </button>
+        </Button>
         {googleEnabled && (
-          <button className="auth-provider" type="button" onClick={signInWithGoogle} disabled={pending !== null}>
+          <Button unstyled className="auth-provider" type="button" onClick={signInWithGoogle} disabled={pending !== null}>
             {pending === "google" ? "Connecting to Google…" : "Continue with Google"}
-          </button>
+          </Button>
         )}
       </form>
       <p className="auth-switch">

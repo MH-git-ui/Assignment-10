@@ -32,6 +32,9 @@ Buyers can manage their profile and cart, pay through Stripe Checkout, download 
 ## Packages
 
 - Next.js, React, and React DOM for the application.
+- shadcn/ui Button, Input, and Card components for shared controls and product cards. Existing PixelMart styles are applied at the call sites.
+- Tailwind CSS and its PostCSS plugin for shadcn/ui utilities. Tailwind Preflight is omitted so the existing page styles keep their original defaults.
+- Radix Slot for composing buttons and cards with existing elements, Class Variance Authority for button variants, and clsx and tailwind-merge for class names.
 - Better Auth for the client-side authentication integration.
 - Motion for animation and Lucide React for icons.
 - Fontsource Bricolage Grotesque and Geist for typography.

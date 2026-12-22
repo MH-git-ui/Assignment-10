@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { authClient } from "../lib/auth-client";
+import { Button } from "./ui/button";
 
 export function SignOutButton({ className }: { className?: string }) {
   const router = useRouter();
@@ -26,7 +27,7 @@ export function SignOutButton({ className }: { className?: string }) {
 
   return (
     <>
-      <button className={className} type="button" onClick={signOut} disabled={pending}>{pending ? "Signing out…" : "Sign out"}</button>
+      <Button unstyled className={className} type="button" onClick={signOut} disabled={pending}>{pending ? "Signing out…" : "Sign out"}</Button>
       {failed && <span className="sign-out-error" role="alert">Couldn’t sign out. Try again.</span>}
     </>
   );

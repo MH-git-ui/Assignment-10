@@ -3,6 +3,7 @@
 import { useActionState, useState } from "react";
 import Link from "next/link";
 import { LoaderCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { createPriceFormatter } from "../../lib/catalog-price";
 import { ProductCard } from "../explore/product-card";
 import { recommendProducts } from "./actions";
@@ -18,10 +19,10 @@ export function RecommendationForm() {
         <label htmlFor="recommendation-query">What are you looking for?</label>
         <textarea id="recommendation-query" name="query" rows={3} required maxLength={500} value={query}
           onChange={(event) => setQuery(event.target.value)} placeholder="A Figma dashboard kit for a finance app under $25" />
-        <button type="submit" disabled={pending}>
+        <Button unstyled type="submit" disabled={pending}>
           {pending && <LoaderCircle className="recommendation-spinner" size={17} aria-hidden="true" />}
           {pending ? "Finding products…" : "Get recommendations"}
-        </button>
+        </Button>
       </form>
       <div className="recommendation-results" aria-busy={pending}>
         {pending && <p role="status">Looking through the marketplace for matches…</p>}

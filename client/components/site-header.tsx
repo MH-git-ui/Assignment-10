@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authClient } from "../lib/auth-client";
 import { SignOutButton } from "./sign-out-button";
+import { Button } from "./ui/button";
 
 const links = [
   { href: "/", label: "Home" },
@@ -43,7 +44,9 @@ export function SiteHeader() {
             ) : (
               <>
                 <Link href="/login" aria-current={pathname === "/login" ? "page" : undefined}>Log in</Link>
-                <Link className="site-register" href="/register" aria-current={pathname === "/register" ? "page" : undefined}>Register</Link>
+                <Button asChild unstyled>
+                  <Link className="site-register" href="/register" aria-current={pathname === "/register" ? "page" : undefined}>Register</Link>
+                </Button>
               </>
             )}
           </div>}

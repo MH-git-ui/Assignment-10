@@ -1,3 +1,19 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components/ui";
+
+@theme inline {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-primary: var(--violet);
+  --color-primary-foreground: #fff;
+  --color-muted-foreground: var(--muted);
+  --color-input: var(--line);
+  --color-ring: var(--violet);
+  --color-destructive: #8b2525;
+}
+
 :root {
   color-scheme: light;
   --paper: #f9f8f5;
