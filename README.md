@@ -6,8 +6,8 @@ PixelMart connects independent creators with buyers looking for downloadable tem
 
 | Resource | Link |
 | --- | --- |
-| Live site | Deployment pending |
-| Live API | Deployment pending |
+| Live site | [PixelMart on Render](https://pixelmart-a10-mh.onrender.com/) |
+| Live API | [PixelMart API on Render](https://pixelmart-a10-mh-api.onrender.com/health) |
 | Client repository | [MH-git-ui/Assignment-10](https://github.com/MH-git-ui/Assignment-10) |
 | Server repository | [MH-git-ui/server-10](https://github.com/MH-git-ui/server-10) |
 
