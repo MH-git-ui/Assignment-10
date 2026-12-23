@@ -11,6 +11,8 @@ PixelMart connects independent creators with buyers looking for downloadable tem
 | Client repository | [MH-git-ui/Assignment-10](https://github.com/MH-git-ui/Assignment-10) |
 | Server repository | [MH-git-ui/server-10](https://github.com/MH-git-ui/server-10) |
 
+The Render client service runs from the repository root. Leave its Root Directory field blank.
+
 ## Features
 
 - **Catalog** with search, category and price filters, sorting, pagination, product details, and seller storefronts.
@@ -29,8 +31,8 @@ Both projects use TypeScript and pnpm.
 
 ## Local development
 
-Use Node.js 24. Run the client from the `client` directory with `pnpm install --frozen-lockfile` and `pnpm dev`. Clone the server repository separately, copy its `.env.example` to `.env`, and run the same install and dev commands. The client defaults to port 3000 and the API defaults to port 5000.
+Use Node.js 24. Run the client from the repository root with `pnpm install --frozen-lockfile` and `pnpm dev`. Clone the server repository separately, copy its `.env.example` to `.env`, and run the same install and dev commands. The client defaults to port 3000 and the API defaults to port 5000.
 
-- [Client configuration and artwork](client/README.md)
+- [Client configuration and artwork](CLIENT.md)
 - [Server setup and environment variables](https://github.com/MH-git-ui/server-10)
 

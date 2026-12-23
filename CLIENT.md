@@ -2,11 +2,11 @@
 
 PixelMart is a marketplace for digital products from independent creators. Explore Products lists approved products from the server catalog. Search, filters, sorting, and pagination are stored in the URL so results can be shared and reloaded. Each listing links to its public detail page, with previews, pricing, ratings, and file information.
 
-The project README lists the live deployment and repository links. [PixelMart project overview](../README.md)
+The project README lists the live deployment and repository links. [PixelMart project overview](README.md)
 
 ## Run locally
 
-From the `client` directory, using Node.js 24 and pnpm, run:
+From the repository root, using Node.js 24 and pnpm, run:
 
 ```sh
 pnpm install --frozen-lockfile
