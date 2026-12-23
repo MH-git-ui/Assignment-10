@@ -58,7 +58,7 @@ export async function fetchCatalog(query: CatalogQuery): Promise<
   { status: "ok"; data: CatalogPage } | { status: "invalid" | "unavailable" }
 > {
   try {
-    const response = await requestProducts("/api/products", catalogSearchParams(query));
+    const response = await requestProducts("/api/products", catalogSearchParams({ pageSize: "3", ...query }));
     if (response.status === 400) return { status: "invalid" };
     if (!response.ok) return { status: "unavailable" };
 

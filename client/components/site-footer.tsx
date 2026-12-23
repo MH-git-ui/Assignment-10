@@ -27,6 +27,7 @@ export function SiteFooter() {
         <nav aria-label="Help and policies">
           <h2>Help and policies</h2>
           <Link href="/contact">Contact</Link>
+          <a href="https://github.com/MH-git-ui/Assignment-10/issues">Report an issue</a>
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms &amp; Conditions</Link>
         </nav>

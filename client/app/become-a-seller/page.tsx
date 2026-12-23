@@ -20,7 +20,17 @@ export default async function BecomeASeller({ searchParams }: { searchParams: Pr
   const [request, { welcome }] = await Promise.all([headers(), searchParams]);
   const cookie = request.get("cookie");
   const session = await getAccount(cookie);
-  if (session.status === "guest") redirect("/login?next=/become-a-seller");
+  if (session.status === "guest") {
+    return (
+      <section className="seller-page frame" aria-labelledby="seller-heading">
+        <div className="seller-intro">
+          <h1 id="seller-heading">Become a seller</h1>
+          <p>Sell digital products on PixelMart. Sign in as a Buyer to apply with your store name and a description of what you plan to sell. Once an Admin approves your application, you can publish products from your Seller Dashboard.</p>
+        </div>
+        <Link className="seller-primary seller-dashboard-link" href="/login?next=/become-a-seller">Sign in to apply <ArrowUpRight size={18} aria-hidden="true" /></Link>
+      </section>
+    );
+  }
   if (session.status === "forbidden" || (session.status === "signed-in" && session.user.role === "admin")) redirect("/unauthorized");
 
   if (session.status === "unavailable") {
