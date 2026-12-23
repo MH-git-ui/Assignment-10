@@ -1,5 +1,7 @@
 # PixelMart — Digital Product Marketplace
 
+<img src="app/icon.png" width="64" height="64" alt="PixelMart logo" />
+
 PixelMart connects independent creators with buyers looking for downloadable templates, UI kits, source code, and other digital products. Sellers submit listings for review, and buyers can browse, purchase, and securely download approved products.
 
 ## Deployment
@@ -23,15 +25,29 @@ The Render client service runs from the repository root. Leave its Root Director
 
 ## Packages
 
-| Client | Server |
+| Packages | Purpose |
 | --- | --- |
-| Next.js, React, React DOM, Better Auth, Motion, Lucide React, and Fontsource Bricolage Grotesque and Geist | Express, CORS, MongoDB Node.js driver, Better Auth and its MongoDB adapter, Multer, and Stripe |
+| `next`, `react`, `react-dom` | App Router and UI rendering |
+| `better-auth` | Email and Google sign-in client |
+| `motion`, `lucide-react` | Animation and icons |
+| `@radix-ui/react-slot`, `class-variance-authority`, `clsx`, `tailwind-merge` | shadcn/ui composition and component styling |
+| `tailwindcss`, `@tailwindcss/postcss` | CSS utilities and PostCSS integration |
+| `@fontsource-variable/bricolage-grotesque`, `@fontsource-variable/geist` | Self-hosted fonts |
+| `typescript`, `@types/node`, `@types/react`, `@types/react-dom` | Type checking and development types |
 
-Both projects use TypeScript and pnpm.
+See the [server README](https://github.com/MH-git-ui/server-10#readme) for the Express API packages.
 
 ## Local development
 
-Use Node.js 24. Run the client from the repository root with `pnpm install --frozen-lockfile` and `pnpm dev`. Clone the server repository separately, copy its `.env.example` to `.env`, and run the same install and dev commands. The client defaults to port 3000 and the API defaults to port 5000.
+Use Node.js 24 and pnpm. Clone the client and server separately. Run the following from this repository root.
+
+```powershell
+pnpm install --frozen-lockfile
+Copy-Item .env.example .env.local
+pnpm dev
+```
+
+Open `http://localhost:3000`. Set `PIXELMART_API_URL` in `.env.local` if the API uses an address other than `http://127.0.0.1:5000`. Set `PIXELMART_CURRENCY` to match the server if you use a currency other than USD. Run `pnpm build` to verify the production build.
 
 - [Client configuration and artwork](CLIENT.md)
 - [Server setup and environment variables](https://github.com/MH-git-ui/server-10)
